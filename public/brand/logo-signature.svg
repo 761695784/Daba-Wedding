@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" fill="none" role="img" aria-label="Signature complète Daba Diarra &amp; Daniel Dione">
+  <g transform="translate(154, 8) scale(0.7)">
+    <circle cx="80" cy="80" r="71" stroke="#D4AF7C" stroke-width="1.1" opacity="0.6"/>
+    <path d="M75 34V126M75 34H69C43 34 27 52 27 80C27 108 43 126 69 126H75" stroke="#801624" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M75 43H70C50 43 37 57 37 80C37 103 50 117 70 117H75" stroke="#801624" stroke-width="1.1" opacity="0.7"/>
+    <path d="M85 34V126M85 34H91C117 34 133 52 133 80C133 108 117 126 91 126H85" stroke="#801624" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M85 43H90C110 43 123 57 123 80C123 103 110 117 90 117H85" stroke="#801624" stroke-width="1.1" opacity="0.7"/>
+    <path d="M80 68L82.2 77.8L92 80L82.2 82.2L80 92L77.8 82.2L68 80L77.8 77.8L80 68Z" fill="#D4AF7C"/>
+  </g>
+  <text x="210" y="156" text-anchor="middle" fill="#502212" font-family="Georgia, 'Times New Roman', serif" font-size="22" letter-spacing="4">DABA DIARRA &amp; DANIEL DIONE</text>
+  <line x1="120" y1="173" x2="300" y2="173" stroke="#D4AF7C" stroke-width="0.9" opacity="0.75"/>
+  <text x="210" y="196" text-anchor="middle" fill="#801624" font-family="Arial, sans-serif" font-size="10.5" letter-spacing="4">16 JANVIER 2027 · DAKAR</text>
+</svg>

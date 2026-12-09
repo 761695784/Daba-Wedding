@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" role="img" aria-label="Monogramme Daba Diarra et Daniel Dione - Bordeaux">
+  <circle cx="80" cy="80" r="71" stroke="#801624" stroke-width="0.95" opacity="0.45"/>
+  <path d="M80 12L148 80L80 148L12 80L80 12Z" stroke="#801624" stroke-width="0.7" opacity="0.28"/>
+  <path d="M75 34V126M75 34H69C43 34 27 52 27 80C27 108 43 126 69 126H75" stroke="#801624" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M75 43H70C50 43 37 57 37 80C37 103 50 117 70 117H75" stroke="#801624" stroke-width="1" opacity="0.75"/>
+  <path d="M85 34V126M85 34H91C117 34 133 52 133 80C133 108 117 126 91 126H85" stroke="#801624" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M85 43H90C110 43 123 57 123 80C123 103 110 117 90 117H85" stroke="#801624" stroke-width="1" opacity="0.75"/>
+  <path d="M80 68L82.2 77.8L92 80L82.2 82.2L80 92L77.8 82.2L68 80L77.8 77.8L80 68Z" fill="#D4AF7C"/>
+</svg>

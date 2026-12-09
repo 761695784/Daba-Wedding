@@ -1,26 +1,337 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   MAISON DABA & DANIEL — BORDEAUX, IVOIRE & OR CHAMPAGNE
+   Daba Diarra & Daniel Dione · 16 Janvier 2027 · Parcelles Assainies, Dakar
+   Direction visuelle haute couture inspirée d'un écrin vivant · Majeli Connect
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --header-h: 76px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* Maison Haute Couture Palette */
+  --color-blanc: #ffffff;
+  --color-ivoire: #fbf7f0;
+  --color-sable-doux: #f5eee4;
+  --color-bordeaux: #801624;
+  --color-bordeaux-profond: #6a101d;
+  --color-bordeaux-nuit: #3b0b13;
+  --color-champagne: #d4af7c;
+  --color-champagne-clair: #f3d9b1;
+  --color-taupe: #a98768;
+  --color-brun: #5d4037;
+  --color-encre: #502212;
+  --color-sauge: #4a6157;
+
+  /* Semantic aliases for unified theming across all subpages */
+  --surface-paper: var(--color-blanc);
+  --surface-stone: var(--color-ivoire);
+  --surface-indigo: var(--color-bordeaux-nuit);
+  --surface-indigo-soft: #4e111b;
+  --ink-indigo: var(--color-encre);
+  --ink-muted: var(--color-brun);
+  --ink-light: var(--color-blanc);
+  --ink-light-muted: rgba(255, 255, 255, 0.72);
+  --accent-brass: var(--color-champagne);
+  --accent-brass-deep: var(--color-bordeaux);
+  --accent-brass-glow: var(--color-champagne-clair);
+  --accent-garnet: var(--color-bordeaux);
+  --accent-sage: var(--color-sauge);
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ruban: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-blanc: var(--color-blanc);
+  --color-ivoire: var(--color-ivoire);
+  --color-sable: var(--color-sable-doux);
+  --color-bordeaux: var(--color-bordeaux);
+  --color-bordeaux-nuit: var(--color-bordeaux-nuit);
+  --color-champagne: var(--color-champagne);
+  --color-champagne-clair: var(--color-champagne-clair);
+  --color-taupe: var(--color-taupe);
+  --color-brun: var(--color-brun);
+  --color-encre: var(--color-encre);
+
+  /* Backward-compatible semantic tokens mapped to Bordeaux & Ivory Maison */
+  --color-paper: var(--surface-paper);
+  --color-stone: var(--surface-stone);
+  --color-indigo-night: var(--surface-indigo);
+  --color-indigo-velvet: var(--surface-indigo-soft);
+  --color-ink: var(--ink-indigo);
+  --color-ink-muted: var(--ink-muted);
+  --color-brass: var(--accent-brass);
+  --color-brass-deep: var(--accent-brass-deep);
+  --color-brass-glow: var(--accent-brass-glow);
+  --color-garnet: var(--accent-garnet);
+  --color-sage: var(--accent-sage);
+
+  --font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-serif: "Bodoni Moda", "Didot", Georgia, serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;
+  --font-mono: "Jost", ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-blanc);
+    color: var(--color-encre);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-blanc);
+    color: var(--color-encre);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: rgba(128, 22, 36, 0.18);
+    color: var(--color-bordeaux-nuit);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   MAISON SHELL, TYPOGRAPHIC SCALE & COUTURE COMPONENTS
+   ========================================================================== */
+
+.shell {
+  width: 100%;
+  max-width: 1360px;
+  padding-inline: var(--gutter);
+  margin-inline: auto;
+}
+
+.t-hero {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 96;
+  font-size: clamp(2.85rem, 6.4vw, 5.9rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.t-1 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 72;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.018em;
+}
+
+.t-2 {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 48;
+  font-size: clamp(1.75rem, 3.2vw, 2.95rem);
+  line-height: 1.08;
+  letter-spacing: -0.012em;
+}
+
+.script {
+  font-family: var(--font-script);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+
+/* Couture Pill Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0 1.65rem;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  transition:
+    background-color 0.28s ease,
+    color 0.28s ease,
+    border-color 0.28s ease,
+    transform 0.22s var(--ease-expo),
+    box-shadow 0.28s ease;
+  cursor: pointer;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--color-bordeaux);
+  color: var(--color-blanc);
+}
+
+.btn-primary:hover {
+  background: var(--color-bordeaux-profond);
+  box-shadow: 0 14px 32px rgba(128, 22, 36, 0.24);
+}
+
+.btn-ghost {
+  color: var(--color-bordeaux);
+  box-shadow: inset 0 0 0 1px rgba(128, 22, 36, 0.45);
+}
+
+.btn-ghost:hover {
+  background: rgba(128, 22, 36, 0.06);
+  box-shadow: inset 0 0 0 1px var(--color-bordeaux);
+}
+
+.on-dark .btn-primary {
+  background: var(--color-blanc);
+  color: var(--color-bordeaux);
+}
+
+.on-dark .btn-primary:hover {
+  background: var(--color-ivoire);
+  box-shadow: 0 16px 38px rgba(243, 217, 177, 0.25);
+}
+
+.on-dark .btn-ghost {
+  color: var(--color-blanc);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.38);
+}
+
+.on-dark .btn-ghost:hover {
+  background: rgba(243, 217, 177, 0.1);
+  box-shadow: inset 0 0 0 1px var(--color-champagne-clair);
+  color: var(--color-champagne-clair);
+}
+
+/* Signature Tactile Ivory Ribbon-Notched Tag (like Moriah Gift!) */
+.tag {
+  --tag-notch: 22px;
+  position: relative;
+  background: var(--color-ivoire);
+  color: var(--color-encre);
+  clip-path: polygon(
+    var(--tag-notch) 0,
+    100% 0,
+    100% 100%,
+    var(--tag-notch) 100%,
+    0 50%
+  );
+  filter: drop-shadow(0 12px 24px rgba(32, 6, 11, 0.35));
+}
+
+.tag-hole {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 999px;
+  background: var(--tag-hole, var(--color-bordeaux-nuit));
+  box-shadow: inset 0 1px 2px rgba(80, 34, 18, 0.45);
+}
+
+/* Luminous Velvet Bordeaux & Silk Ivory Surfaces */
+.bg-woven-indigo,
+.bg-maison-nuit {
+  background-color: var(--color-bordeaux-nuit);
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(243, 217, 177, 0.11), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(128, 22, 36, 0.45), transparent 54%);
+}
+
+.bg-maison-bordeaux {
+  background-color: var(--color-bordeaux);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(243, 217, 177, 0.14), transparent 44%),
+    radial-gradient(circle at 85% 78%, rgba(59, 11, 19, 0.45), transparent 55%);
+}
+
+.bg-paper-grain {
+  background-color: var(--color-blanc);
+  background-image: radial-gradient(
+    circle at 88% 8%,
+    rgba(243, 217, 177, 0.22),
+    transparent 38%
+  );
+}
+
+.weft-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 124, 0.45) 22%,
+    rgba(243, 217, 177, 0.85) 50%,
+    rgba(212, 175, 124, 0.45) 78%,
+    transparent 100%
+  );
+}
+
+/* 3D Envelope Helpers */
+.envelope-scene {
+  perspective: 1400px;
+}
+
+.envelope-flap {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+@keyframes glisse {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-glisse {
+  animation: glisse 2.1s ease-in-out infinite;
+}
+
+/* Soft Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivoire);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 22, 36, 0.28);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-bordeaux);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

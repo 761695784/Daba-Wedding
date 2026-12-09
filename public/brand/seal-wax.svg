@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none" role="img" aria-label="Sceau de cire bordeaux Daba et Daniel">
+  <defs>
+    <radialGradient id="waxBordeauxFile" cx="34%" cy="28%" r="74%">
+      <stop offset="0%" stop-color="#A62235"/>
+      <stop offset="55%" stop-color="#801624"/>
+      <stop offset="100%" stop-color="#420A13"/>
+    </radialGradient>
+  </defs>
+  <path d="M90 10C106 9 124 16 138 25C153 35 164 51 168 69C172 88 168 108 159 125C149 143 135 157 116 164C98 171 78 171 60 164C42 156 26 144 17 127C8 109 8 88 13 69C19 50 31 33 48 23C62 15 76 11 90 10Z" fill="url(#waxBordeauxFile)"/>
+  <circle cx="90" cy="90" r="62" stroke="#F3D9B1" stroke-width="1.35" opacity="0.75"/>
+  <g transform="translate(26, 26) scale(0.8)">
+    <path d="M75 34V126M75 34H69C43 34 27 52 27 80C27 108 43 126 69 126H75" stroke="#F3D9B1" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M75 44H70C51 44 38 58 38 80C38 102 51 116 70 116H75" stroke="#F3D9B1" stroke-width="1.2" opacity="0.82"/>
+    <path d="M85 34V126M85 34H91C117 34 133 52 133 80C133 108 117 126 91 126H85" stroke="#F3D9B1" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M85 44H90C109 44 122 58 122 80C122 102 109 116 90 116H85" stroke="#F3D9B1" stroke-width="1.2" opacity="0.82"/>
+    <path d="M80 68L82.2 77.8L92 80L82.2 82.2L80 92L77.8 82.2L68 80L77.8 77.8L80 68Z" fill="#F3D9B1"/>
+  </g>
+</svg>
