@@ -13,7 +13,6 @@ import {
   Mic,
   Volume2,
 } from "lucide-react";
-import { DemoWatermarkTag } from "@/components/shared/DemoWatermarkTag";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 
 export function StoryAndPerspectives() {
@@ -69,15 +68,11 @@ export function StoryAndPerspectives() {
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-brass-deep" />
                 <p>
                   <strong className="font-medium text-ink">
-                    Respect de l&apos;authenticité :
+                    Récit provisoire :
                   </strong>{" "}
-                  aucune anecdote ni date intermédiaire n&apos;a été inventée.
-                  Les blocs ci-dessous constituent la structure prête à recevoir
-                  le véritable récit de Daba et Daniel directement depuis{" "}
-                  <Link href="/admin" className="underline underline-offset-2">
-                    l&apos;atelier d&apos;administration
-                  </Link>
-                  .
+                  ces lignes accompagnent leurs vraies photographies en
+                  attendant l&apos;intégration des mots personnels de Daba et
+                  Daniel.
                 </p>
               </div>
             </div>
@@ -85,16 +80,13 @@ export function StoryAndPerspectives() {
             <div className="lg:col-span-5">
               <div className="relative aspect-[16/10] w-full overflow-hidden border border-ink/12 bg-stone">
                 <Image
-                  src="/images/demo/story-encounter.jpg"
-                  alt="Silhouette éditoriale temporaire sur la côte dakaroise au crépuscule"
+                  src="/media/mairie/mairie-12.jpg"
+                  alt="Daba Diarra et Daniel Dione marchant main dans la main"
                   fill
                   priority
                   sizes="(min-width: 1024px) 42vw, 100vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
-                <div className="absolute bottom-3 left-3">
-                  <DemoWatermarkTag label="Visuel éditorial temporaire · Modèles fictifs" />
-                </div>
               </div>
             </div>
           </div>
@@ -176,13 +168,8 @@ export function StoryAndPerspectives() {
                           alt={m.title}
                           fill
                           sizes="(min-width: 1024px) 46vw, 100vw"
-                          className="object-cover"
+                          className="object-cover object-top"
                         />
-                        {m.isDemoContent && (
-                          <div className="absolute bottom-3 right-3">
-                            <DemoWatermarkTag label="Visuel temporaire" />
-                          </div>
-                        )}
                       </div>
                     )}
                   </div>

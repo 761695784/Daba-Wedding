@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Film, Heart, Lock } from "lucide-react";
 import { Monogram } from "@/components/brand/Monogram";
-import { DemoWatermarkTag } from "@/components/shared/DemoWatermarkTag";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 
 export function ThankYouExperience() {
@@ -33,19 +32,18 @@ export function ThankYouExperience() {
         {/* Final Editorial Portrait Plate */}
         <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden border border-ink/12 bg-stone">
           <Image
-            src="/images/demo/couple-dance.jpg"
-            alt="Photographie éditoriale temporaire de clôture"
+            src="/media/mairie/mairie-37.jpg"
+            alt="Daniel Dione portant Daba Diarra dans ses bras"
             fill
             priority
             sizes="(min-width: 1024px) 1024px, 100vw"
-            className="object-cover"
+            className="object-cover object-[50%_22%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-indigo-night/70 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-nuit/75 via-transparent to-transparent" />
           <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-end justify-between gap-3">
-            <p className="font-display text-2xl italic text-paper sm:text-3xl">
+            <p className="font-display text-2xl italic text-blanc sm:text-3xl">
               Merci d&apos;avoir été une lumière sur notre chemin.
             </p>
-            <DemoWatermarkTag label="Visuel temporaire" />
           </div>
         </div>
 

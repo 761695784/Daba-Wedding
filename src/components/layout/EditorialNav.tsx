@@ -9,7 +9,6 @@ import {
   Lock,
   MailOpen,
   Menu,
-  SlidersHorizontal,
   Volume2,
   VolumeX,
   X,
@@ -32,77 +31,70 @@ const INDEX_ITEMS: NavIndexItem[] = [
     label: "L'Écrin — Accueil",
     subtitle: "Ouverture cinématique et voyage interactif",
     href: "/",
-    previewImage: "/images/demo/couple-dance.jpg",
+    previewImage: "/media/mairie/mairie-37.jpg",
   },
   {
     num: "01",
     label: "L'Invitation Scellée",
     subtitle: "Enveloppe tactile 3D & lien personnel",
     href: "/invitation",
-    previewImage: "/images/demo/detail-bouquet.jpg",
+    previewImage: "/media/affiche-mariage.jpeg",
   },
   {
     num: "02",
     label: "Notre Histoire & Deux Regards",
     subtitle: "Chronique du couple et confidences en miroir",
     href: "/histoire",
-    previewImage: "/images/demo/story-encounter.jpg",
+    previewImage: "/media/mairie/mairie-12.jpg",
   },
   {
     num: "03",
     label: "Les Chapitres du Mariage",
     subtitle: "La Dot · Mairie · Église · Réception",
     href: "/chapitres",
-    previewImage: "/images/demo/chapter-dot.jpg",
+    previewImage: "/media/dote/dote-02.jpg",
   },
   {
     num: "04",
     label: "Galeries Photographiques",
-    subtitle: "Albums éditoriaux et diaporama plein écran",
+    subtitle: "Albums officiels (Dot & Mairie) et diaporama",
     href: "/galeries",
-    previewImage: "/images/demo/chapter-civil.jpg",
+    previewImage: "/media/mairie/mairie-14.jpg",
   },
   {
     num: "05",
     label: "Salle de Cinéma & Films",
-    subtitle: "Teaser, moments forts & film officiel",
+    subtitle: "Vidéos de la mairie & futurs films",
     href: "/films",
-    previewImage: "/images/demo/chapter-reception.jpg",
+    previewImage: "/media/mairie/mairie-55.jpg",
   },
   {
     num: "06",
     label: "Le Programme & Dakar",
-    subtitle: "Compte à rebours, calendrier & repères",
+    subtitle: "Église Universelle Parcelles & Notre Dame du Liban",
     href: "/programme",
-    previewImage: "/images/demo/chapter-church.jpg",
+    previewImage: "/media/affiche-mariage.jpeg",
   },
   {
     num: "07",
-    label: "Confirmer ma présence",
-    subtitle: "Réponse RSVP individuelle ou par invitation",
-    href: "/rsvp",
-    previewImage: "/images/demo/hero-couple.jpg",
-  },
-  {
-    num: "08",
     label: "Le Livre d'Or",
     subtitle: "Bénédictions, mots tendres & souvenirs",
     href: "/livre-dor",
-    previewImage: "/images/demo/detail-hands-rings.jpg",
+    previewImage: "/media/mairie/mairie-03.jpg",
   },
   {
-    num: "09",
+    num: "08",
     label: "Souvenirs des Invités",
     subtitle: "Déposez vos photos & QR Code de table",
     href: "/souvenirs-invites",
-    previewImage: "/images/demo/detail-textile-indigo.jpg",
+    previewImage: "/media/mairie/mairie-42.jpg",
   },
   {
-    num: "10",
+    num: "09",
     label: "Remerciements & Lettres d'Avenir",
     subtitle: "Gratitude des mariés & capsules temporelles",
     href: "/remerciements",
-    previewImage: "/images/demo/portrait-bride.jpg",
+    previewImage: "/media/mairie/mairie-01.jpg",
   },
 ];
 
@@ -153,29 +145,29 @@ export function EditorialNav() {
               : "border-b border-bordeaux/8 bg-blanc/90 py-4 backdrop-blur-md"
         }`}
       >
-        <div className="shell flex items-center justify-between gap-4">
-          {/* Maison Wordmark + Monogram */}
+        <div className="shell flex items-center justify-between gap-2.5 sm:gap-4">
+          {/* Maison Wordmark + Monogram (Never wraps on mobile) */}
           <Link
             href="/"
-            className="group flex items-center gap-3"
+            className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
             aria-label="Accueil Daba Diarra et Daniel Dione"
           >
             <Monogram
               tone={onDark ? "brass" : "bordeaux"}
-              size={38}
-              className="transition-transform duration-500 group-hover:scale-105"
+              size={34}
+              className="shrink-0 transition-transform duration-500 group-hover:scale-105 sm:h-[38px] sm:w-[38px]"
             />
-            <div className="flex flex-col leading-none">
+            <div className="flex min-w-0 flex-col leading-none">
               <span
-                className={`font-display text-lg font-medium tracking-[0.01em] transition-colors sm:text-xl ${
+                className={`whitespace-nowrap font-display text-base font-medium tracking-[0.01em] transition-colors sm:text-xl ${
                   onDark ? "text-blanc" : "text-bordeaux-nuit"
                 }`}
               >
                 Daba <em className="italic text-champagne">&amp;</em> Daniel
               </span>
               <span
-                className={`mt-1 text-[10.5px] tracking-[0.18em] uppercase ${
-                  onDark ? "text-champagne-clair/75" : "text-taupe"
+                className={`mt-1 hidden max-w-[170px] truncate text-[10px] tracking-[0.18em] uppercase sm:block ${
+                  onDark ? "text-champagne-clair/80" : "text-taupe"
                 }`}
               >
                 {isHydrated && visitorName
@@ -188,12 +180,13 @@ export function EditorialNav() {
           {/* Clean Floating Anchors to the Seamless One-Page Acts */}
           <nav
             aria-label="Navigation principale"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-6 lg:flex"
           >
             {[
               { href: "/#histoire", label: "Histoire" },
               { href: "/#chapitre-dot", label: "La Dot" },
               { href: "/#chapitre-civil", label: "Mairie" },
+              { href: "/galeries", label: "Galerie" },
               { href: "/#chapitre-eglise", label: "Église" },
               { href: "/#chapitre-reception", label: "Réception" },
               { href: "/#invitation-3d", label: "Invitation" },
@@ -203,7 +196,7 @@ export function EditorialNav() {
                 href={item.href}
                 className={`py-1 text-[0.9rem] font-normal tracking-[0.02em] transition-colors ${
                   onDark
-                    ? "text-blanc/82 hover:text-champagne-clair"
+                    ? "text-blanc/88 hover:text-champagne-clair"
                     : "text-brun hover:text-bordeaux"
                 }`}
               >
@@ -212,8 +205,8 @@ export function EditorialNav() {
             ))}
           </nav>
 
-          {/* Right Actions: Sound + Couture Pill CTA + Menu */}
-          <div className="flex items-center gap-2.5">
+          {/* Right Actions: Replay + Sound + Couture Pill CTA + Menu */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {pathname === "/" && (
               <button
                 type="button"
@@ -222,9 +215,9 @@ export function EditorialNav() {
                 }
                 aria-label="Rejouer l'ouverture de l'enveloppe"
                 title="Rejouer l'ouverture du sceau"
-                className={`flex h-10 w-10 items-center justify-center rounded-full border transition ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full border transition sm:h-10 sm:w-10 ${
                   onDark
-                    ? "border-blanc/25 text-blanc/85 hover:border-champagne-clair hover:text-champagne-clair"
+                    ? "border-blanc/28 bg-bordeaux-nuit/35 text-blanc/90 backdrop-blur-sm hover:border-champagne-clair hover:text-champagne-clair"
                     : "border-bordeaux/20 text-bordeaux hover:border-bordeaux hover:bg-bordeaux/5"
                 }`}
               >
@@ -245,11 +238,11 @@ export function EditorialNav() {
                   ? "Ambiance musicale active"
                   : "Activer l'ambiance musicale douce"
               }
-              className={`relative flex h-10 w-10 items-center justify-center rounded-full border transition ${
+              className={`relative flex h-9 w-9 items-center justify-center rounded-full border transition sm:h-10 sm:w-10 ${
                 onDark
                   ? soundActive
-                    ? "border-champagne-clair bg-champagne-clair/15 text-champagne-clair"
-                    : "border-blanc/25 text-blanc/85 hover:border-champagne-clair hover:text-champagne-clair"
+                    ? "border-champagne-clair bg-champagne-clair/20 text-champagne-clair backdrop-blur-sm"
+                    : "border-blanc/28 bg-bordeaux-nuit/35 text-blanc/90 backdrop-blur-sm hover:border-champagne-clair hover:text-champagne-clair"
                   : soundActive
                     ? "border-bordeaux bg-bordeaux/10 text-bordeaux"
                     : "border-bordeaux/20 text-bordeaux hover:border-bordeaux hover:bg-bordeaux/5"
@@ -266,14 +259,14 @@ export function EditorialNav() {
             </button>
 
             <Link
-              href="/invitation"
-              className={`hidden rounded-full px-5 py-2.5 text-sm font-medium transition sm:inline-flex ${
+              href="/galeries"
+              className={`hidden rounded-full px-5 py-2 text-sm font-medium transition md:inline-flex ${
                 onDark
                   ? "bg-blanc text-bordeaux hover:bg-ivoire"
                   : "bg-bordeaux text-blanc hover:bg-[#6a101d]"
               }`}
             >
-              L&apos;invitation
+              Galerie
             </Link>
 
             <button
@@ -281,14 +274,14 @@ export function EditorialNav() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="sommaire-overlay"
-              className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-xs font-medium tracking-[0.1em] uppercase transition ${
+              className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[11px] font-medium tracking-[0.1em] uppercase transition sm:h-10 sm:px-4 sm:text-xs ${
                 onDark
-                  ? "border-champagne-clair/40 bg-bordeaux-nuit/50 text-champagne-clair hover:bg-champagne-clair/15"
+                  ? "border-champagne-clair/45 bg-bordeaux-nuit/50 text-champagne-clair backdrop-blur-sm hover:bg-champagne-clair/15"
                   : "border-bordeaux/20 bg-ivoire text-bordeaux hover:border-bordeaux"
               }`}
             >
               <span>Menu</span>
-              <Menu className="h-4 w-4" strokeWidth={1.6} />
+              <Menu className="h-3.5 w-3.5 sm:h-4 sm:w-4" strokeWidth={1.6} />
             </button>
           </div>
         </div>
@@ -382,40 +375,30 @@ export function EditorialNav() {
                     <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.4)]">
                       <Image
                         src={hoveredPreview}
-                        alt="Aperçu éditorial temporaire"
+                        alt="Aperçu officiel Daba et Daniel"
                         fill
                         sizes="40vw"
-                        className="object-cover transition-all duration-700"
+                        className="object-cover object-top transition-all duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-nuit/75 via-transparent to-transparent" />
                       <span className="absolute bottom-4 left-4 rounded-full bg-bordeaux-nuit/75 px-3 py-1 text-[10.5px] tracking-[0.14em] uppercase text-champagne-clair backdrop-blur-sm">
-                        Visuel temporaire · Modèles fictifs
+                        Daba Diarra &amp; Daniel Dione
                       </span>
                     </div>
                   </div>
 
                   <div className="space-y-4">
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <Link
-                        href="/lettres-avenir"
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 rounded-full border border-blanc/18 bg-blanc/5 px-5 py-3 text-xs text-blanc/85 transition hover:border-champagne-clair hover:text-champagne-clair"
-                      >
-                        <Lock className="h-4 w-4 text-champagne-clair" />
-                        <span>Lettres d&apos;avenir</span>
-                      </Link>
-                      <Link
-                        href="/admin"
-                        onClick={() => setMenuOpen(false)}
-                        className="flex items-center gap-3 rounded-full border border-champagne-clair/45 bg-champagne-clair/12 px-5 py-3 text-xs text-champagne-clair transition hover:bg-champagne-clair/20"
-                      >
-                        <SlidersHorizontal className="h-4 w-4" />
-                        <span>Atelier Admin</span>
-                      </Link>
-                    </div>
+                    <Link
+                      href="/lettres-avenir"
+                      onClick={() => setMenuOpen(false)}
+                      className="inline-flex items-center gap-3 rounded-full border border-blanc/18 bg-blanc/5 px-5 py-3 text-xs text-blanc/85 transition hover:border-champagne-clair hover:text-champagne-clair"
+                    >
+                      <Lock className="h-4 w-4 text-champagne-clair" />
+                      <span>Lettres pour l&apos;avenir</span>
+                    </Link>
                     <p className="text-xs leading-relaxed text-blanc/55">
                       Daba Diarra &amp; Daniel Dione · Samedi 16 janvier 2027 ·
-                      Parcelles Assainies, Dakar
+                      Église Universelle Parcelles &amp; Notre Dame du Liban
                     </p>
                   </div>
                 </div>

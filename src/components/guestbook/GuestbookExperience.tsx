@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   CheckCircle2,
   Feather,
@@ -119,16 +118,8 @@ export function GuestbookExperience() {
                     Votre lettre a été transmise
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                    Pour préserver la sérénité du livre d&apos;or, votre
-                    message est en attente de modération. Vous pouvez le valider
-                    dès maintenant dans{" "}
-                    <Link
-                      href="/admin"
-                      className="font-medium text-ink underline underline-offset-2"
-                    >
-                      l&apos;atelier d&apos;administration
-                    </Link>{" "}
-                    pour le voir apparaître ici.
+                    Merci pour vos mots chaleureux : votre message a bien été
+                    transmis à Daba et Daniel pour enrichir leur livre d&apos;or.
                   </p>
                   <button
                     type="button"

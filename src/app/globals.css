@@ -307,6 +307,24 @@
   animation: glisse 2.1s ease-in-out infinite;
 }
 
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
 /* Soft Editorial Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   ChevronLeft,
   ChevronRight,
@@ -110,14 +109,9 @@ export function EditorialGallery() {
               Galeries Photographiques
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
-              Une mise en scène éditoriale pensée pour accueillir des centaines
-              de photographies en respectant chaque cadrage original, portrait
-              ou paysage. Les images actuelles sont des visuels temporaires
-              prêts à être remplacés depuis{" "}
-              <Link href="/admin" className="underline underline-offset-2">
-                l&apos;atelier
-              </Link>
-              .
+              Découvrez tous les clichés authentiques de la dot et de la mairie
+              en plein écran ou en diaporama. Les photos de l&apos;église et de
+              la réception viendront enrichir cet écrin dès le 16 janvier 2027.
             </p>
           </div>
 
@@ -204,7 +198,7 @@ export function EditorialGallery() {
                     alt={item.title}
                     fill
                     sizes="(min-width: 1024px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+                    className="object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-indigo-night/80 via-indigo-night/10 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-95" />
 

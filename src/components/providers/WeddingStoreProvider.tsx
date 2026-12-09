@@ -27,7 +27,7 @@ import type {
   WeddingStoreData,
 } from "@/types/wedding";
 
-const STORAGE_KEY = "dd_mariage_demo_store_v2";
+const STORAGE_KEY = "dd_mariage_demo_store_v3";
 const SOUND_PREF_KEY = "dd_mariage_sound_pref_v1";
 const VISITOR_NAME_KEY = "dd_mariage_visitor_name_v1";
 
@@ -38,6 +38,7 @@ interface WeddingStoreContextValue {
   setVisitorName: (name: string) => void;
   soundActive: boolean;
   toggleSound: () => void;
+  pauseSound: () => void;
   startSoundOnInteraction: () => void;
   playSealChimeIfAllowed: () => void;
   // Site & mode actions
@@ -173,6 +174,11 @@ export function WeddingStoreProvider({
       }
       return next;
     });
+  }, []);
+
+  const pauseSound = useCallback(() => {
+    soundEngine.stopAmbient();
+    setSoundActive(false);
   }, []);
 
   // Starts the wedding instrumental synchronously on an explicit user gesture (e.g. tapping the wax seal)
@@ -553,6 +559,7 @@ export function WeddingStoreProvider({
       setVisitorName,
       soundActive,
       toggleSound,
+      pauseSound,
       startSoundOnInteraction,
       playSealChimeIfAllowed,
       setSiteMode,
@@ -583,6 +590,7 @@ export function WeddingStoreProvider({
       setVisitorName,
       soundActive,
       toggleSound,
+      pauseSound,
       startSoundOnInteraction,
       playSealChimeIfAllowed,
       setSiteMode,

@@ -3,16 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { CalendarPlus, CheckCircle2, RotateCcw } from "lucide-react";
+import { CalendarPlus, Images, RotateCcw } from "lucide-react";
 import { Monogram, WaxSealEmblem } from "@/components/brand/Monogram";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 import { generateICSFile } from "@/lib/data/repository";
 
-export function InlineEnvelopeAct({
-  onOpenRsvp,
-}: {
-  onOpenRsvp: () => void;
-}) {
+export function InlineEnvelopeAct() {
   const { visitorName, playSealChimeIfAllowed } = useWeddingStore();
   const [stage, setStage] = useState<"sealed" | "opening" | "open">("sealed");
 
@@ -28,10 +24,11 @@ export function InlineEnvelopeAct({
   const downloadICS = () => {
     const ics = generateICSFile({
       title: "Mariage de Daba Diarra & Daniel Dione",
-      description: "Samedi 16 janvier 2027 — Parcelles Assainies, Dakar.",
-      location: "Parcelles Assainies, Dakar, Sénégal",
-      startUTC: "20270116T100000Z",
-      endUTC: "20270116T230000Z",
+      description:
+        "Samedi 16 janvier 2027 à 16h à l'Église Universelle Parcelles, suivi de la réception à la salle Notre Dame du Liban, Dakar.",
+      location: "Église Universelle Parcelles & Notre Dame du Liban, Dakar",
+      startUTC: "20270116T160000Z",
+      endUTC: "20270116T233000Z",
     });
     const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -159,29 +156,25 @@ export function InlineEnvelopeAct({
               </h3>
               <div className="weft-rule my-5 w-32" />
               <p className="font-display text-2xl text-encre">
-                Samedi 16 janvier 2027
+                Samedi 16 janvier 2027 · 16h00
               </p>
-              <p className="mt-1 text-xs uppercase tracking-[0.22em] text-brun">
-                Parcelles Assainies, Dakar · Sénégal
+              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-brun">
+                Église Universelle Parcelles · Salle Notre Dame du Liban
               </p>
 
               <div className="mt-8 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
-                  onClick={onOpenRsvp}
+                  onClick={downloadICS}
                   className="btn btn-primary text-sm"
                 >
-                  <CheckCircle2 className="h-4 w-4" />
-                  <span>Confirmer ma présence</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={downloadICS}
-                  className="btn btn-ghost text-sm"
-                >
                   <CalendarPlus className="h-4 w-4" />
-                  <span>Calendrier</span>
+                  <span>Ajouter au calendrier</span>
                 </button>
+                <Link href="/galeries" className="btn btn-ghost text-sm">
+                  <Images className="h-4 w-4" />
+                  <span>Voir la galerie</span>
+                </Link>
                 <Link href="/invitation/famille-diarra" className="btn btn-ghost text-sm">
                   Lien personnalisé →
                 </Link>

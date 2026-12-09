@@ -110,18 +110,18 @@ export function Carousel360({ photos, onOpenLightbox }: Carousel360Props) {
           className="pointer-events-none absolute bottom-4 h-24 w-[72%] rounded-full bg-[radial-gradient(closest-side,rgba(243,217,177,0.28),transparent)] blur-2xl"
         />
 
-        {/* Rotating 3D Cylinder */}
+        {/* Rotating 3D Cylinder (Portrait-Proportioned Couture Panels) */}
         <div
           style={{
             transformStyle: "preserve-3d",
-            transform: `translateZ(-360px) rotateY(${angle}deg)`,
+            transform: `translateZ(-370px) rotateY(${angle}deg)`,
             transition: isDragging
               ? "none"
               : autoSpin
                 ? "none"
                 : "transform 0.75s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
-          className="relative h-[230px] w-[260px] sm:h-[295px] sm:w-[360px]"
+          className="relative h-[290px] w-[225px] sm:h-[365px] sm:w-[275px]"
         >
           {ringPhotos.map((photo, idx) => {
             const panelAngle = idx * stepAngle;
@@ -130,7 +130,7 @@ export function Carousel360({ photos, onOpenLightbox }: Carousel360Props) {
               <div
                 key={`${photo.id}-${idx}`}
                 style={{
-                  transform: `rotateY(${panelAngle}deg) translateZ(340px)`,
+                  transform: `rotateY(${panelAngle}deg) translateZ(355px)`,
                   backfaceVisibility: "visible",
                 }}
                 className="absolute inset-0"
@@ -156,9 +156,9 @@ export function Carousel360({ photos, onOpenLightbox }: Carousel360Props) {
                     src={photo.src}
                     alt={photo.title}
                     fill
-                    sizes="(min-width: 640px) 360px, 260px"
+                    sizes="(min-width: 640px) 275px, 225px"
                     draggable={false}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-nuit/80 via-transparent to-transparent" />
 

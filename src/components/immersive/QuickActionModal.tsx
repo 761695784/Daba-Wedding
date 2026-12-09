@@ -10,10 +10,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
-  Film,
   Pause,
   Play,
-  Send,
   X,
 } from "lucide-react";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
@@ -21,10 +19,10 @@ import type { MediaItem } from "@/types/wedding";
 
 export type InlineModalType =
   | null
-  | "rsvp"
   | "guestbook"
   | "photos"
-  | "cinema";
+  | "cinema1"
+  | "cinema2";
 
 interface ImmersiveModalsProps {
   lightboxPhoto: MediaItem | null;
@@ -46,19 +44,12 @@ export function ImmersiveModals({
   const {
     data,
     visitorName,
-    submitRSVP,
+    pauseSound,
     addGuestbookEntry,
     addMediaContribution,
   } = useWeddingStore();
 
   const [slideshow, setSlideshow] = useState(false);
-
-  // Quick RSVP states
-  const [rsvpName, setRsvpName] = useState("");
-  const [rsvpContact, setRsvpContact] = useState("");
-  const [rsvpAttending, setRsvpAttending] = useState<"yes" | "no">("yes");
-  const [rsvpCompanions, setRsvpCompanions] = useState(0);
-  const [rsvpDone, setRsvpDone] = useState(false);
 
   // Quick Guestbook states
   const [gbName, setGbName] = useState("");
@@ -273,126 +264,6 @@ export function ImmersiveModals({
                 <X className="h-4 w-4" />
               </button>
 
-              {/* ---- RSVP MODAL ---- */}
-              {activeModal === "rsvp" && (
-                <div>
-                  <p className="script text-3xl text-bordeaux">
-                    Votre présence
-                  </p>
-                  <h2 className="t-2 mt-1 text-encre">Confirmer ma venue</h2>
-
-                  {rsvpDone ? (
-                    <div className="py-8 text-center">
-                      <CheckCircle2 className="mx-auto h-10 w-10 text-sage" />
-                      <p className="mt-4 font-display text-3xl text-encre">
-                        Merci infiniment !
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setRsvpDone(false);
-                          onCloseModal();
-                        }}
-                        className="btn btn-primary mt-6 text-sm"
-                      >
-                        Revenir au film
-                      </button>
-                    </div>
-                  ) : (
-                    <form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        const name = (rsvpName || visitorName).trim();
-                        if (!name || !rsvpContact.trim()) return;
-                        submitRSVP({
-                          guestName: name,
-                          emailOrPhone: rsvpContact.trim(),
-                          attending: rsvpAttending,
-                          ceremonySlugs:
-                            rsvpAttending === "yes"
-                              ? ["mariage-religieux", "la-reception"]
-                              : [],
-                          companionsCount:
-                            rsvpAttending === "yes" ? rsvpCompanions : 0,
-                        });
-                        setRsvpDone(true);
-                      }}
-                      className="mt-6 space-y-4"
-                    >
-                      <div className="grid grid-cols-2 gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() => setRsvpAttending("yes")}
-                          className={`rounded-full py-3 text-sm font-medium transition ${
-                            rsvpAttending === "yes"
-                              ? "bg-bordeaux text-blanc"
-                              : "bg-blanc text-brun"
-                          }`}
-                        >
-                          Oui, avec joie
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setRsvpAttending("no")}
-                          className={`rounded-full py-3 text-sm font-medium transition ${
-                            rsvpAttending === "no"
-                              ? "bg-bordeaux text-blanc"
-                              : "bg-blanc text-brun"
-                          }`}
-                        >
-                          Absent(e)
-                        </button>
-                      </div>
-
-                      <input
-                        type="text"
-                        required
-                        value={rsvpName || visitorName}
-                        onChange={(e) => setRsvpName(e.target.value)}
-                        placeholder="Votre nom complet *"
-                        className="w-full rounded-xl border border-bordeaux/15 bg-blanc px-4 py-3 text-sm outline-none focus:border-bordeaux"
-                      />
-                      <input
-                        type="text"
-                        required
-                        value={rsvpContact}
-                        onChange={(e) => setRsvpContact(e.target.value)}
-                        placeholder="WhatsApp ou e-mail *"
-                        className="w-full rounded-xl border border-bordeaux/15 bg-blanc px-4 py-3 text-sm outline-none focus:border-bordeaux"
-                      />
-
-                      {rsvpAttending === "yes" && (
-                        <select
-                          value={rsvpCompanions}
-                          onChange={(e) =>
-                            setRsvpCompanions(Number(e.target.value))
-                          }
-                          className="w-full rounded-xl border border-bordeaux/15 bg-blanc px-4 py-3 text-sm outline-none focus:border-bordeaux"
-                        >
-                          <option value={0}>Je viens seul(e)</option>
-                          <option value={1}>+ 1 accompagnant</option>
-                          <option value={2}>+ 2 accompagnants</option>
-                        </select>
-                      )}
-
-                      <div className="flex items-center justify-between pt-2">
-                        <Link
-                          href="/rsvp"
-                          onClick={onCloseModal}
-                          className="text-xs text-taupe underline underline-offset-4 hover:text-bordeaux"
-                        >
-                          Formulaire détaillé →
-                        </Link>
-                        <button type="submit" className="btn btn-primary text-sm">
-                          <Send className="h-4 w-4" />
-                          <span>Confirmer</span>
-                        </button>
-                      </div>
-                    </form>
-                  )}
-                </div>
-              )}
-
               {/* ---- GUESTBOOK MODAL ---- */}
               {activeModal === "guestbook" && (
                 <div>
@@ -538,7 +409,7 @@ export function ImmersiveModals({
                                   previewUrl:
                                     typeof reader.result === "string"
                                       ? reader.result
-                                      : "/images/demo/couple-dance.jpg",
+                                      : "/media/mairie/mairie-37.jpg",
                                 });
                               };
                               reader.readAsDataURL(file);
@@ -562,36 +433,53 @@ export function ImmersiveModals({
                 </div>
               )}
 
-              {/* ---- CINEMA MODAL ---- */}
-              {activeModal === "cinema" && (
+              {/* ---- REAL MAIRIE VIDEO CINEMA MODAL ---- */}
+              {(activeModal === "cinema1" || activeModal === "cinema2") && (
                 <div>
                   <p className="script text-3xl text-bordeaux">
-                    Projection privée
+                    Souvenir filmé · Mairie
                   </p>
                   <h2 className="t-2 mt-1 text-encre">
-                    Teaser — Daba &amp; Daniel
+                    {activeModal === "cinema1"
+                      ? "Mariage Civil — Film I"
+                      : "Mariage Civil — Film II"}
                   </h2>
                   <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-2xl bg-bordeaux-nuit">
-                    <Image
-                      src="/images/demo/couple-dance.jpg"
-                      alt="Affiche du film du mariage"
-                      fill
-                      className="object-cover opacity-40"
+                    <video
+                      src={
+                        activeModal === "cinema1"
+                          ? "/media/mairie/video1mairie.mp4"
+                          : "/media/mairie/video2mairie.mp4"
+                      }
+                      poster={
+                        activeModal === "cinema1"
+                          ? "/media/mairie/mairie-37.jpg"
+                          : "/media/mairie/mairie-55.jpg"
+                      }
+                      controls
+                      autoPlay
+                      playsInline
+                      onPlay={() => pauseSound()}
+                      className="size-full object-contain bg-black"
                     />
-                    <div className="relative z-10 flex size-full flex-col items-center justify-center p-6 text-center text-blanc">
-                      <Film className="h-9 w-9 text-champagne-clair" />
-                      <p className="mt-3 font-display text-2xl italic">
-                        Prêt pour le film officiel
-                      </p>
-                    </div>
                   </div>
-                  <div className="mt-5 flex justify-end">
+                  <div className="mt-5 flex items-center justify-between">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        /* Switch between the two real videos via /films or close */
+                        onCloseModal();
+                      }}
+                      className="text-xs text-taupe underline underline-offset-4 hover:text-bordeaux"
+                    >
+                      Fermer la projection
+                    </button>
                     <Link
                       href="/films"
                       onClick={onCloseModal}
                       className="btn btn-primary text-sm"
                     >
-                      Tous les films →
+                      Salle de cinéma →
                     </Link>
                   </div>
                 </div>

@@ -97,7 +97,7 @@ export function ChapterDetailView({ slug }: { slug: string }) {
 
         {chapter.isDemoMedia && (
           <div className="absolute right-5 top-24 z-20 sm:right-10 lg:top-28">
-            <DemoWatermarkTag label="Visuel temporaire · Remplaçable dans /admin" />
+            <DemoWatermarkTag label="Visuel éditorial" />
           </div>
         )}
 
@@ -368,14 +368,14 @@ export function ChapterDetailView({ slug }: { slug: string }) {
                     Voir l&apos;invitation
                   </Link>
                   <Link
-                    href="/rsvp"
+                    href="/galeries"
                     className={`border px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] transition ${
                       isDarkAtmosphere
                         ? "border-paper/30 text-paper hover:border-brass-glow"
                         : "border-ink/25 text-ink hover:border-brass"
                     }`}
                   >
-                    Confirmer ma présence
+                    Voir la galerie
                   </Link>
                 </div>
               </div>

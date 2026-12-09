@@ -24,10 +24,10 @@ export function ProgramExperience() {
     const ics = generateICSFile({
       title: "Mariage de Daba Diarra & Daniel Dione",
       description:
-        "Samedi 16 janvier 2027 — Célébrations du mariage de Daba Diarra et Daniel Dione à Parcelles Assainies, Dakar, Sénégal.",
-      location: "Parcelles Assainies, Dakar, Sénégal",
-      startUTC: "20270116T100000Z",
-      endUTC: "20270116T230000Z",
+        "Samedi 16 janvier 2027 à 16h à l'Église Universelle Parcelles, suivi de la réception à la salle Notre Dame du Liban, Dakar.",
+      location: "Église Universelle Parcelles & Notre Dame du Liban, Dakar",
+      startUTC: "20270116T160000Z",
+      endUTC: "20270116T233000Z",
     });
     const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -156,15 +156,15 @@ export function ProgramExperience() {
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="border border-ink/12 bg-paper p-6">
             <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-brass-deep">
-              Localisation générale
+              Lieux officiels · 16 janvier 2027
             </p>
             <h3 className="mt-2 font-display text-2xl text-ink">
-              Parcelles Assainies, Dakar
+              Église Universelle Parcelles &amp; Notre Dame du Liban
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-              Coordonnées repères : {data.settings.coordinatesLabel}. Pour
-              préserver la tranquillité familiale, aucune adresse exacte
-              n&apos;est inventée ni publiée avant validation finale.
+              Cérémonie religieuse à partir de 16h00 à l&apos;Église Universelle
+              Parcelles (Parcelles Assainies, Dakar), suivie de la réception à
+              la salle Notre Dame du Liban.
             </p>
           </div>
 
@@ -185,20 +185,20 @@ export function ProgramExperience() {
           <div className="border border-brass/35 bg-stone/60 p-6">
             <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-brass-deep">
               <Info className="h-3.5 w-3.5" />
-              <span>Confirmer votre venue</span>
+              <span>Souvenirs &amp; Livre d&apos;or</span>
             </div>
             <h3 className="mt-2 font-display text-2xl text-ink">
-              Vous serez des nôtres ?
+              Laissez un mot aux mariés
             </h3>
             <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-              Aidez-nous à vous accueillir dans les meilleures conditions en
-              confirmant votre présence et vos cérémonies.
+              Déposez une bénédiction dans le livre d&apos;or ou parcourez les
+              albums officiels de la dot et de la mairie.
             </p>
             <Link
-              href="/rsvp"
+              href="/livre-dor"
               className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-ink underline underline-offset-4 hover:text-brass-deep"
             >
-              Répondre maintenant →
+              Écrire dans le livre d&apos;or →
             </Link>
           </div>
         </div>

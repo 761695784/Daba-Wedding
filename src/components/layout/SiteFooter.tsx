@@ -78,9 +78,6 @@ export function SiteFooter() {
               <Link href="/programme" className="hover:text-champagne-clair">
                 Programme Dakar
               </Link>
-              <Link href="/rsvp" className="hover:text-champagne-clair">
-                Confirmer (RSVP)
-              </Link>
               <Link href="/livre-dor" className="hover:text-champagne-clair">
                 Livre d&apos;or
               </Link>
@@ -102,20 +99,14 @@ export function SiteFooter() {
               >
                 Lettres d&apos;avenir
               </Link>
-              <Link
-                href="/admin"
-                className="text-champagne-clair hover:text-blanc"
-              >
-                Atelier Admin →
-              </Link>
             </div>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-blanc/12 pt-8 text-xs text-blanc/55 sm:flex-row sm:items-center">
           <p>
-            Version créative de démonstration — visuels éditoriaux temporaires
-            (modèles fictifs), prêt pour vos vraies photographies.
+            Daba Diarra &amp; Daniel Dione — Patrimoine numérique du mariage ·
+            Parcelles Assainies, Dakar.
           </p>
 
           {settings.showStudioSignature && (

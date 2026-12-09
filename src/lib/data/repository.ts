@@ -21,8 +21,8 @@ export const SITE_MODE_META: Record<
     heroOverline: "INVITATION & CHRONIQUE D'UNE UNION",
     primaryCtaLabel: "Ouvrir l'invitation",
     primaryCtaHref: "/invitation",
-    secondaryCtaLabel: "Confirmer ma présence",
-    secondaryCtaHref: "/rsvp",
+    secondaryCtaLabel: "Explorer les galeries",
+    secondaryCtaHref: "/galeries",
   },
   during: {
     label: "Mode 02 — Le mariage",

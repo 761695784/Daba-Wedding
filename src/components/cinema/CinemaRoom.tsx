@@ -8,7 +8,7 @@ import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 import type { VideoFilm } from "@/types/wedding";
 
 export function CinemaRoom() {
-  const { data } = useWeddingStore();
+  const { data, pauseSound } = useWeddingStore();
   const [selectedFilm, setSelectedFilm] = useState<VideoFilm | null>(null);
 
   const featuredFilm = data.films[0];
@@ -160,8 +160,10 @@ export function CinemaRoom() {
                   src={selectedFilm.videoUrl}
                   poster={selectedFilm.posterImage}
                   controls
+                  autoPlay
                   playsInline
                   preload="metadata"
+                  onPlay={() => pauseSound()}
                   className="h-full w-full"
                 />
               </div>

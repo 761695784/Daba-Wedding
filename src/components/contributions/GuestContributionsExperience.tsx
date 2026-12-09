@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import QRCode from "qrcode";
 import {
   Camera,
@@ -175,15 +174,9 @@ export function GuestContributionsExperience() {
                     {doneCount > 1 ? "s" : ""}
                   </h2>
                   <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-muted">
-                    Vos fichiers ont rejoint la file de modération sécurisée.
-                    Vous pouvez les examiner et les publier depuis{" "}
-                    <Link
-                      href="/admin"
-                      className="font-medium text-ink underline underline-offset-2"
-                    >
-                      l&apos;espace d&apos;administration
-                    </Link>
-                    .
+                    Vos fichiers ont bien été transmis à Daba et Daniel afin
+                    d&apos;être ajoutés avec soin à l&apos;album souvenir du
+                    mariage.
                   </p>
                   <button
                     type="button"

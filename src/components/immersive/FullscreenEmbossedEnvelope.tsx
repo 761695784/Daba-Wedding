@@ -415,120 +415,158 @@ export function FullscreenEmbossedEnvelope({
               </motion.div>
             )}
 
-            {/* Glossy 3D Wax Seal Button */}
-            <button
-              type="button"
-              onClick={handleBreakSeal}
-              aria-label="Touchez le sceau de cire pour ouvrir l'invitation de Daba Diarra et Daniel Dione"
-              className="group relative flex h-36 w-36 cursor-pointer items-center justify-center rounded-full focus-visible:outline-champagne-clair sm:h-44 sm:w-44"
-            >
-              {/* Soft breathing golden pulse ring */}
-              <span className="pointer-events-none absolute -inset-4 animate-ping rounded-full bg-champagne-clair/16 [animation-duration:2.8s]" />
-              <span className="pointer-events-none absolute -inset-2 rounded-full border border-champagne-clair/28 transition duration-500 group-hover:scale-110 group-hover:border-champagne-clair/60" />
-
-              {/* High-Craft Glossy Sculpted Molten Wax Seal SVG */}
+            {/* Glossy 3D Wax Seal + Rotating Circular Invitation Ring */}
+            <div className="relative flex h-64 w-64 items-center justify-center sm:h-80 sm:w-80">
+              {/* Rotating Circular Couture Invitation Text Orbiting the Wax Seal */}
               <svg
-                viewBox="0 0 220 220"
-                className="size-full drop-shadow-[0_22px_34px_rgba(12,1,4,0.85)] transition-transform duration-500 group-hover:scale-105 group-active:scale-95"
+                viewBox="0 0 320 320"
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 size-full animate-[spin_28s_linear_infinite]"
               >
                 <defs>
-                  <radialGradient id="glossWaxBase" cx="35%" cy="28%" r="72%">
-                    <stop offset="0%" stopColor="#C82842" />
-                    <stop offset="42%" stopColor="#941429" />
-                    <stop offset="82%" stopColor="#5D0817" />
-                    <stop offset="100%" stopColor="#38030C" />
-                  </radialGradient>
-                  <radialGradient id="waxRimShade" cx="65%" cy="72%" r="65%">
-                    <stop offset="0%" stopColor="rgba(255,215,175,0.22)" />
-                    <stop offset="60%" stopColor="rgba(0,0,0,0)" />
-                    <stop offset="100%" stopColor="rgba(22,2,6,0.55)" />
-                  </radialGradient>
-                  <linearGradient id="goldFoilText" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#FFF1D0" />
-                    <stop offset="48%" stopColor="#E4BE7E" />
-                    <stop offset="100%" stopColor="#B88743" />
-                  </linearGradient>
+                  <path
+                    id="seal-orbit-circle"
+                    d="M 160,160 m -126,0 a 126,126 0 1,1 252,0 a 126,126 0 1,1 -252,0"
+                  />
                 </defs>
-
-                {/* Organic melted wax silhouette */}
-                <path
-                  d="M112 12C134 10 156 18 173 31C191 45 204 64 208 87C213 111 207 137 194 158C181 179 162 195 138 203C114 211 87 210 64 199C41 189 23 171 15 147C7 124 9 96 18 73C27 50 45 31 68 20C82 14 97 13 112 12Z"
-                  fill="url(#glossWaxBase)"
-                />
-                {/* Raised outer molten lip */}
-                <path
-                  d="M112 12C134 10 156 18 173 31C191 45 204 64 208 87C213 111 207 137 194 158C181 179 162 195 138 203C114 211 87 210 64 199C41 189 23 171 15 147C7 124 9 96 18 73C27 50 45 31 68 20C82 14 97 13 112 12Z"
-                  fill="url(#waxRimShade)"
-                />
-
-                {/* Glossy specular highlight on top-left rim */}
-                <path
-                  d="M46 66C58 43 81 28 109 26"
-                  stroke="rgba(255,240,225,0.42)"
-                  strokeWidth="5"
-                  strokeLinecap="round"
-                  fill="none"
-                />
-
-                {/* Recessed circular stamp depression */}
+                {/* Delicate inner & outer golden orbital rings */}
                 <circle
-                  cx="110"
-                  cy="110"
-                  r="69"
-                  fill="#7A0E21"
-                  stroke="#3F040E"
-                  strokeWidth="3.5"
+                  cx="160"
+                  cy="160"
+                  r="142"
+                  fill="none"
+                  stroke="rgba(243,217,177,0.22)"
+                  strokeWidth="0.8"
+                  strokeDasharray="3 6"
                 />
                 <circle
-                  cx="110"
-                  cy="110"
-                  r="64"
+                  cx="160"
+                  cy="160"
+                  r="110"
                   fill="none"
-                  stroke="url(#goldFoilText)"
-                  strokeWidth="1.6"
-                  opacity="0.88"
+                  stroke="rgba(243,217,177,0.28)"
+                  strokeWidth="0.7"
                 />
-
-                {/* Embossed Gold D & D Monogram inside the wax */}
-                <g transform="translate(36, 36) scale(0.925)">
-                  <path
-                    d="M75 36V124M75 36H69C44 36 29 53 29 80C29 107 44 124 69 124H75"
-                    stroke="url(#goldFoilText)"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M75 46H70C52 46 40 59 40 80C40 101 52 114 70 114H75"
-                    stroke="url(#goldFoilText)"
-                    strokeWidth="1.35"
-                    opacity="0.85"
-                  />
-                  <path
-                    d="M85 36V124M85 36H91C116 36 131 53 131 80C131 107 116 124 91 124H85"
-                    stroke="url(#goldFoilText)"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M85 46H90C108 46 120 59 120 80C120 101 108 114 90 114H85"
-                    stroke="url(#goldFoilText)"
-                    strokeWidth="1.35"
-                    opacity="0.85"
-                  />
-                  <path
-                    d="M80 68L82.3 77.7L92 80L82.3 82.3L80 92L77.7 82.3L68 80L77.7 77.7L80 68Z"
-                    fill="#FFF1D0"
-                  />
-                </g>
+                <text
+                  fill="#F3D9B1"
+                  fontSize="10.2"
+                  fontWeight="500"
+                  letterSpacing="2.35"
+                  style={{ fontFamily: "var(--font-sans)" }}
+                >
+                  <textPath href="#seal-orbit-circle" startOffset="0%">
+                    ✦ NOUS AVONS LE PLAISIR DE VOUS INVITER À NOTRE MARIAGE · ÉGLISE UNIVERSELLE PARCELLES · NOTRE DAME DU LIBAN ·
+                  </textPath>
+                </text>
               </svg>
-            </button>
 
-            {/* Whisper Instruction below the Seal — just like the video! */}
+              <button
+                type="button"
+                onClick={handleBreakSeal}
+                aria-label="Touchez le sceau de cire pour ouvrir l'invitation de Daba Diarra et Daniel Dione"
+                className="group relative z-10 flex h-36 w-36 cursor-pointer items-center justify-center rounded-full focus-visible:outline-champagne-clair sm:h-44 sm:w-44"
+              >
+                {/* Soft breathing golden pulse ring */}
+                <span className="pointer-events-none absolute -inset-4 animate-ping rounded-full bg-champagne-clair/16 [animation-duration:2.8s]" />
+                <span className="pointer-events-none absolute -inset-2 rounded-full border border-champagne-clair/28 transition duration-500 group-hover:scale-110 group-hover:border-champagne-clair/60" />
+
+                {/* High-Craft Glossy Sculpted Molten Wax Seal SVG */}
+                <svg
+                  viewBox="0 0 220 220"
+                  className="size-full drop-shadow-[0_22px_34px_rgba(12,1,4,0.85)] transition-transform duration-500 group-hover:scale-105 group-active:scale-95"
+                >
+                  <defs>
+                    <radialGradient id="glossWaxBase" cx="35%" cy="28%" r="72%">
+                      <stop offset="0%" stopColor="#C82842" />
+                      <stop offset="42%" stopColor="#941429" />
+                      <stop offset="82%" stopColor="#5D0817" />
+                      <stop offset="100%" stopColor="#38030C" />
+                    </radialGradient>
+                    <radialGradient id="waxRimShade" cx="65%" cy="72%" r="65%">
+                      <stop offset="0%" stopColor="rgba(255,215,175,0.22)" />
+                      <stop offset="60%" stopColor="rgba(0,0,0,0)" />
+                      <stop offset="100%" stopColor="rgba(22,2,6,0.55)" />
+                    </radialGradient>
+                    <linearGradient id="goldFoilText" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="#FFF1D0" />
+                      <stop offset="48%" stopColor="#E4BE7E" />
+                      <stop offset="100%" stopColor="#B88743" />
+                    </linearGradient>
+                  </defs>
+
+                  <path
+                    d="M112 12C134 10 156 18 173 31C191 45 204 64 208 87C213 111 207 137 194 158C181 179 162 195 138 203C114 211 87 210 64 199C41 189 23 171 15 147C7 124 9 96 18 73C27 50 45 31 68 20C82 14 97 13 112 12Z"
+                    fill="url(#glossWaxBase)"
+                  />
+                  <path
+                    d="M112 12C134 10 156 18 173 31C191 45 204 64 208 87C213 111 207 137 194 158C181 179 162 195 138 203C114 211 87 210 64 199C41 189 23 171 15 147C7 124 9 96 18 73C27 50 45 31 68 20C82 14 97 13 112 12Z"
+                    fill="url(#waxRimShade)"
+                  />
+                  <path
+                    d="M46 66C58 43 81 28 109 26"
+                    stroke="rgba(255,240,225,0.42)"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    fill="none"
+                  />
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="69"
+                    fill="#7A0E21"
+                    stroke="#3F040E"
+                    strokeWidth="3.5"
+                  />
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="64"
+                    fill="none"
+                    stroke="url(#goldFoilText)"
+                    strokeWidth="1.6"
+                    opacity="0.88"
+                  />
+
+                  <g transform="translate(36, 36) scale(0.925)">
+                    <path
+                      d="M75 36V124M75 36H69C44 36 29 53 29 80C29 107 44 124 69 124H75"
+                      stroke="url(#goldFoilText)"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M75 46H70C52 46 40 59 40 80C40 101 52 114 70 114H75"
+                      stroke="url(#goldFoilText)"
+                      strokeWidth="1.35"
+                      opacity="0.85"
+                    />
+                    <path
+                      d="M85 36V124M85 36H91C116 36 131 53 131 80C131 107 116 124 91 124H85"
+                      stroke="url(#goldFoilText)"
+                      strokeWidth="3.2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M85 46H90C108 46 120 59 120 80C120 101 108 114 90 114H85"
+                      stroke="url(#goldFoilText)"
+                      strokeWidth="1.35"
+                      opacity="0.85"
+                    />
+                    <path
+                      d="M80 68L82.3 77.7L92 80L82.3 82.3L80 92L77.7 82.3L68 80L77.7 77.7L80 68Z"
+                      fill="#FFF1D0"
+                    />
+                  </g>
+                </svg>
+              </button>
+            </div>
+
+            {/* Whisper Instruction below the Seal */}
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25, duration: 0.7 }}
-              className="mt-9 text-center text-[11px] font-medium uppercase tracking-[0.34em] text-champagne-clair/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] sm:text-xs"
+              className="mt-5 text-center text-[11px] font-medium uppercase tracking-[0.34em] text-champagne-clair/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] sm:text-xs"
             >
               Touchez le sceau pour ouvrir
             </motion.p>

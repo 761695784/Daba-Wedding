@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Monogram, WaxSealEmblem } from "@/components/brand/Monogram";
+import { LuxuryRedBackdrop } from "@/components/immersive/LuxuryRedBackdrop";
+import { GoldDustCanvas } from "@/components/home/GoldDustCanvas";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 
 /**
@@ -62,6 +64,8 @@ export function KeepsakeScrollStage() {
       className="on-dark relative h-[230svh] bg-maison-nuit text-blanc"
     >
       <div className="sticky top-0 flex h-svh flex-col items-center justify-between overflow-hidden pb-10 pt-24 sm:pb-14">
+        <LuxuryRedBackdrop variant="nuit" />
+        <GoldDustCanvas className="opacity-55" />
         {/* Top poetic whisper */}
         <div className="shell relative z-30 text-center">
           <p className="text-[11px] uppercase tracking-[0.26em] text-champagne-clair/85">
@@ -115,11 +119,11 @@ export function KeepsakeScrollStage() {
               <Link href="/chapitres/la-dot" className="group block">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/demo/chapter-dot.jpg"
-                    alt="Chapitre I — La Dot"
+                    src="/media/dote/dote-02.jpg"
+                    alt="Chapitre I — La Dot de Daba et Daniel"
                     fill
                     sizes="200px"
-                    className="object-cover transition duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition duration-700 group-hover:scale-105"
                   />
                 </div>
                 <p className="bg-ivoire px-3 py-2 text-center text-[11px] font-medium tracking-[0.06em] text-encre">
@@ -136,11 +140,11 @@ export function KeepsakeScrollStage() {
               <Link href="/chapitres/mariage-civil" className="group block">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/demo/chapter-civil.jpg"
-                    alt="Chapitre II — Mariage Civil"
+                    src="/media/mairie/mairie-55.jpg"
+                    alt="Chapitre II — Le Livret de Famille à la Mairie"
                     fill
                     sizes="190px"
-                    className="object-cover transition duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition duration-700 group-hover:scale-105"
                   />
                 </div>
                 <p className="bg-ivoire px-3 py-2 text-center text-[11px] font-medium tracking-[0.06em] text-encre">
@@ -157,11 +161,11 @@ export function KeepsakeScrollStage() {
               <Link href="/histoire" className="group block">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
                   <Image
-                    src="/images/demo/hero-couple.jpg"
-                    alt="Daba & Daniel — Aperçu éditorial temporaire"
+                    src="/media/mairie/mairie-14.jpg"
+                    alt="Daba Diarra & Daniel Dione"
                     fill
                     sizes="240px"
-                    className="object-cover object-[66%_22%] transition duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition duration-700 group-hover:scale-105"
                   />
                 </div>
                 <p className="pt-2 text-center font-display text-sm text-encre">
@@ -178,11 +182,11 @@ export function KeepsakeScrollStage() {
               <Link href="/chapitres/mariage-religieux" className="group block">
                 <div className="relative aspect-[4/3] w-full">
                   <Image
-                    src="/images/demo/chapter-church.jpg"
-                    alt="Chapitre III — Mariage Religieux"
+                    src="/media/affiche-mariage.jpeg"
+                    alt="Save the Date — 16 Janvier à l'Église Universelle Parcelles"
                     fill
                     sizes="190px"
-                    className="object-cover transition duration-700 group-hover:scale-105"
+                    className="object-cover object-top transition duration-700 group-hover:scale-105"
                   />
                 </div>
                 <p className="bg-ivoire px-3 py-2 text-center text-[11px] font-medium tracking-[0.06em] text-encre">

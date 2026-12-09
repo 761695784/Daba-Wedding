@@ -7,7 +7,7 @@ import { motion } from "motion/react";
 import {
   ArrowRight,
   CalendarPlus,
-  CheckCircle2,
+  Images,
   MapPin,
   RotateCcw,
   ShieldCheck,
@@ -51,10 +51,10 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
     const ics = generateICSFile({
       title: "Mariage de Daba Diarra & Daniel Dione",
       description:
-        "Célébration du mariage de Daba Diarra et Daniel Dione à Parcelles Assainies, Dakar, Sénégal.",
-      location: "Parcelles Assainies, Dakar, Sénégal",
-      startUTC: "20270116T100000Z",
-      endUTC: "20270116T230000Z",
+        "Samedi 16 janvier 2027 à 16h à l'Église Universelle Parcelles, suivi de la réception à la salle Notre Dame du Liban, Dakar.",
+      location: "Église Universelle Parcelles & Notre Dame du Liban, Dakar",
+      startUTC: "20270116T160000Z",
+      endUTC: "20270116T233000Z",
     });
     const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -114,17 +114,17 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
               </p>
               <p className="mt-2 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brun">
                 <MapPin className="h-3.5 w-3.5 text-bordeaux" />
-                <span>{data.settings.locationShort} · Sénégal</span>
+                <span>Église Universelle Parcelles · Salle Notre Dame du Liban</span>
               </p>
             </div>
 
             <div className="relative mx-auto mt-9 aspect-[16/9] max-w-xl overflow-hidden rounded-2xl shadow-lg">
               <Image
                 src={data.couple.heroImage}
-                alt="Visuel éditorial temporaire de l'invitation"
+                alt="Daniel Dione et Daba Diarra"
                 fill
                 sizes="(min-width: 768px) 620px, 92vw"
-                className="object-cover object-[65%_22%]"
+                className="object-cover object-[50%_20%]"
               />
               {data.couple.isDemoMedia && (
                 <div className="absolute bottom-3 right-3">
@@ -164,16 +164,9 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
             </div>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href={invitation ? `/rsvp?token=${invitation.token}` : "/rsvp"}
-                className="btn btn-primary text-sm"
-              >
-                <CheckCircle2 className="h-4 w-4" />
-                <span>
-                  {invitation?.rsvpSubmitted
-                    ? "Confirmation enregistrée"
-                    : "Confirmer ma présence"}
-                </span>
+              <Link href="/galeries" className="btn btn-primary text-sm">
+                <Images className="h-4 w-4" />
+                <span>Découvrir la galerie</span>
               </Link>
 
               <button

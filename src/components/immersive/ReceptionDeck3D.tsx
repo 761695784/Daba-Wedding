@@ -79,7 +79,7 @@ export function ReceptionDeck3D({
                     alt={photo.title}
                     fill
                     sizes="(min-width: 1024px) 480px, 92vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-nuit/80 via-transparent to-transparent" />
 
@@ -136,11 +136,11 @@ export function ReceptionDeck3D({
           className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[2rem] border border-champagne-clair/40 bg-bordeaux-nuit text-left shadow-[0_28px_80px_rgba(0,0,0,0.5)]"
         >
           <Image
-            src="/images/demo/chapter-reception.jpg"
-            alt="Salle de projection du film du mariage"
+            src="/media/mairie/mairie-55.jpg"
+            alt="Film souvenir du mariage de Daba et Daniel"
             fill
             sizes="(min-width: 1024px) 38vw, 92vw"
-            className="object-cover transition-transform duration-1000 group-hover:scale-108"
+            className="object-cover object-top transition-transform duration-1000 group-hover:scale-108"
           />
           <div className="absolute inset-0 bg-bordeaux-nuit/45 transition group-hover:bg-bordeaux-nuit/30" />
 

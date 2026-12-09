@@ -114,14 +114,14 @@ export function PhotoBook3D({ photos, onOpenLightbox }: PhotoBook3DProps) {
                     <button
                       type="button"
                       onClick={() => onOpenLightbox(photo)}
-                      className="group relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-sable shadow-[0_12px_30px_rgba(80,34,18,0.12)] focus-visible:outline-bordeaux"
+                      className="group relative aspect-square w-full overflow-hidden rounded-xl bg-sable shadow-[0_12px_30px_rgba(80,34,18,0.12)] focus-visible:outline-bordeaux"
                     >
                       <Image
                         src={photo.src}
                         alt={photo.title}
                         fill
                         sizes="(min-width: 768px) 42vw, 90vw"
-                        className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                        className="object-cover object-top transition-transform duration-1000 group-hover:scale-105"
                       />
                       <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-bordeaux-nuit/70 text-champagne-clair opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
                         <Maximize2 className="h-4 w-4" />
