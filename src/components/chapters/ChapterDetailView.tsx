@@ -8,18 +8,19 @@ import {
   ArrowRight,
   BookOpen,
   Calendar,
-  Camera,
   Clock,
   Download,
+  ExternalLink,
+  Images,
   MapPin,
   Shirt,
   Sparkles,
   X,
 } from "lucide-react";
-import { DemoWatermarkTag } from "@/components/shared/DemoWatermarkTag";
 import { CountdownDakar } from "@/components/shared/CountdownDakar";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 import { CHAPTER_STATUS_META } from "@/lib/data/repository";
+import { WEDDING_VENUE_MAPS } from "@/lib/data/demo-data";
 import type { MediaItem } from "@/types/wedding";
 
 export function ChapterDetailView({ slug }: { slug: string }) {
@@ -95,12 +96,6 @@ export function ChapterDetailView({ slug }: { slug: string }) {
           }}
         />
 
-        {chapter.isDemoMedia && (
-          <div className="absolute right-5 top-24 z-20 sm:right-10 lg:top-28">
-            <DemoWatermarkTag label="Visuel éditorial" />
-          </div>
-        )}
-
         <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-14 pt-24 sm:px-8 lg:px-12">
           <Link
             href="/chapitres"
@@ -174,6 +169,26 @@ export function ChapterDetailView({ slug }: { slug: string }) {
                       Lieu
                     </dt>
                     <dd className="mt-0.5">{chapter.venueLabel}</dd>
+                    {(chapter.slug === "mariage-religieux" ||
+                      chapter.slug === "la-reception") && (
+                      <a
+                        href={
+                          chapter.slug === "mariage-religieux"
+                            ? WEDDING_VENUE_MAPS.eglise
+                            : WEDDING_VENUE_MAPS.reception
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`mt-2 inline-flex items-center gap-1.5 text-xs underline underline-offset-4 ${
+                          isDarkAtmosphere
+                            ? "text-champagne-clair hover:text-blanc"
+                            : "text-bordeaux hover:text-encre"
+                        }`}
+                      >
+                        <span>Voir l&apos;itinéraire sur Google Maps</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
                 </div>
                 {chapter.dressCode && (
@@ -281,15 +296,15 @@ export function ChapterDetailView({ slug }: { slug: string }) {
               </h2>
             </div>
             <Link
-              href="/souvenirs-invites"
+              href="/galeries"
               className={`inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.22em] ${
                 isDarkAtmosphere
                   ? "text-brass-glow hover:text-paper"
                   : "text-brass-deep hover:text-ink"
               }`}
             >
-              <Camera className="h-3.5 w-3.5" />
-              <span>Ajouter vos photos d&apos;invité →</span>
+              <Images className="h-3.5 w-3.5" />
+              <span>Explorer toute la galerie →</span>
             </Link>
           </div>
 

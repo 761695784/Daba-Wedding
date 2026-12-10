@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Camera,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -17,12 +16,7 @@ import {
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 import type { MediaItem } from "@/types/wedding";
 
-export type InlineModalType =
-  | null
-  | "guestbook"
-  | "photos"
-  | "cinema1"
-  | "cinema2";
+export type InlineModalType = null | "guestbook" | "cinema1" | "cinema2" | "cinema3";
 
 interface ImmersiveModalsProps {
   lightboxPhoto: MediaItem | null;
@@ -41,25 +35,14 @@ export function ImmersiveModals({
   activeModal,
   onCloseModal,
 }: ImmersiveModalsProps) {
-  const {
-    data,
-    visitorName,
-    pauseSound,
-    addGuestbookEntry,
-    addMediaContribution,
-  } = useWeddingStore();
+  const { visitorName, pauseSound, addGuestbookEntry } = useWeddingStore();
 
   const [slideshow, setSlideshow] = useState(false);
 
-  // Quick Guestbook states
+  // Quick Guestbook states (Name + Message only)
   const [gbName, setGbName] = useState("");
   const [gbMsg, setGbMsg] = useState("");
   const [gbDone, setGbDone] = useState(false);
-
-  // Quick Photo Upload states
-  const [photoAuthor, setPhotoAuthor] = useState("");
-  const [photoChapter, setPhotoChapter] = useState("la-reception");
-  const [photoDone, setPhotoDone] = useState(false);
 
   const currentIdx = lightboxPhoto
     ? allPhotos.findIndex((p) => p.id === lightboxPhoto.id)
@@ -144,10 +127,8 @@ export function ImmersiveModals({
               onClick={(e) => e.stopPropagation()}
               className="flex items-center justify-between gap-4"
             >
-              <span className="text-xs tracking-[0.22em] text-champagne-clair">
-                {currentIdx >= 0
-                  ? `${String(currentIdx + 1).padStart(2, "0")} / ${String(allPhotos.length).padStart(2, "0")}`
-                  : ""}
+              <span className="text-xs uppercase tracking-[0.22em] text-champagne-clair">
+                Daba &amp; Daniel
               </span>
               <div className="flex items-center gap-2">
                 <button
@@ -234,7 +215,7 @@ export function ImmersiveModals({
       </AnimatePresence>
 
       {/* ===================================================================
-          INLINE QUICK MODALS (RSVP · LIVRE D'OR · PHOTOS INVITÉS · CINÉMA)
+          INLINE QUICK MODALS (LIVRE D'OR · CINÉMA)
          =================================================================== */}
       <AnimatePresence>
         {activeModal && (
@@ -253,7 +234,7 @@ export function ImmersiveModals({
               exit={{ opacity: 0, y: 16, scale: 0.97 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90svh] w-full max-w-xl overflow-y-auto rounded-[2rem] bg-ivoire p-7 text-encre shadow-[0_32px_90px_rgba(0,0,0,0.55)] sm:p-10"
+              className="on-light relative max-h-[90svh] w-full max-w-xl overflow-y-auto rounded-[2rem] bg-ivoire p-7 text-encre shadow-[0_32px_90px_rgba(0,0,0,0.55)] sm:p-10"
             >
               <button
                 type="button"
@@ -264,17 +245,24 @@ export function ImmersiveModals({
                 <X className="h-4 w-4" />
               </button>
 
-              {/* ---- GUESTBOOK MODAL ---- */}
+              {/* ---- GUESTBOOK MODAL (NAME + MESSAGE ONLY) ---- */}
               {activeModal === "guestbook" && (
                 <div>
-                  <p className="script text-3xl text-bordeaux">Livre d&apos;or</p>
-                  <h2 className="t-2 mt-1 text-encre">Un mot pour Daba &amp; Daniel</h2>
+                  <p className="script text-3xl text-bordeaux">
+                    Livre d&apos;or
+                  </p>
+                  <h2 className="t-2 mt-1 text-encre">
+                    Un mot pour Daba &amp; Daniel
+                  </h2>
 
                   {gbDone ? (
                     <div className="py-8 text-center">
-                      <CheckCircle2 className="mx-auto h-10 w-10 text-sage" />
+                      <CheckCircle2 className="mx-auto h-10 w-10 text-bordeaux" />
                       <p className="mt-4 font-display text-3xl text-encre">
-                        Mot transmis aux mariés
+                        Merci pour votre souhait
+                      </p>
+                      <p className="mt-2 text-xs text-brun">
+                        Votre message a bien été transmis aux mariés.
                       </p>
                       <button
                         type="button"
@@ -295,7 +283,7 @@ export function ImmersiveModals({
                         if (!name || !gbMsg.trim()) return;
                         addGuestbookEntry({
                           authorName: name,
-                          relationLabel: "Proche",
+                          relationLabel: "",
                           category: "benediction",
                           message: gbMsg.trim(),
                         });
@@ -309,7 +297,7 @@ export function ImmersiveModals({
                         required
                         value={gbName || visitorName}
                         onChange={(e) => setGbName(e.target.value)}
-                        placeholder="Votre signature *"
+                        placeholder="Votre nom *"
                         className="w-full rounded-xl border border-bordeaux/15 bg-blanc px-4 py-3 text-sm outline-none focus:border-bordeaux"
                       />
                       <textarea
@@ -317,7 +305,7 @@ export function ImmersiveModals({
                         required
                         value={gbMsg}
                         onChange={(e) => setGbMsg(e.target.value)}
-                        placeholder="Votre bénédiction ou souvenir..."
+                        placeholder="Votre message pour Daba et Daniel..."
                         className="w-full rounded-xl border border-bordeaux/15 bg-blanc px-4 py-3 text-sm outline-none focus:border-bordeaux"
                       />
                       <div className="flex items-center justify-between pt-1">
@@ -326,10 +314,10 @@ export function ImmersiveModals({
                           onClick={onCloseModal}
                           className="text-xs text-taupe underline underline-offset-4 hover:text-bordeaux"
                         >
-                          Lire le livre d&apos;or →
+                          Page Livre d&apos;or →
                         </Link>
                         <button type="submit" className="btn btn-primary text-sm">
-                          Déposer mon mot
+                          Envoyer mon souhait
                         </button>
                       </div>
                     </form>
@@ -337,104 +325,10 @@ export function ImmersiveModals({
                 </div>
               )}
 
-              {/* ---- GUEST PHOTOS MODAL ---- */}
-              {activeModal === "photos" && (
-                <div>
-                  <p className="script text-3xl text-bordeaux">Vos clichés</p>
-                  <h2 className="t-2 mt-1 text-encre">Partager un souvenir</h2>
-
-                  {photoDone ? (
-                    <div className="py-8 text-center">
-                      <CheckCircle2 className="mx-auto h-10 w-10 text-sage" />
-                      <p className="mt-4 font-display text-3xl text-encre">
-                        Photo envoyée en modération
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPhotoDone(false);
-                          onCloseModal();
-                        }}
-                        className="btn btn-primary mt-6 text-sm"
-                      >
-                        Revenir au site
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="mt-6 space-y-4">
-                      <input
-                        type="text"
-                        value={photoAuthor || visitorName}
-                        onChange={(e) => setPhotoAuthor(e.target.value)}
-                        placeholder="Votre prénom"
-                        className="w-full rounded-xl border border-bordeaux/15 bg-blanc px-4 py-3 text-sm outline-none focus:border-bordeaux"
-                      />
-                      <select
-                        value={photoChapter}
-                        onChange={(e) => setPhotoChapter(e.target.value)}
-                        className="w-full rounded-xl border border-bordeaux/15 bg-blanc px-4 py-3 text-sm outline-none focus:border-bordeaux"
-                      >
-                        {data.chapters
-                          .filter((c) => c.status !== "draft")
-                          .map((c) => (
-                            <option key={c.id} value={c.slug}>
-                              {c.romanNumeral}. {c.title}
-                            </option>
-                          ))}
-                      </select>
-
-                      <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-bordeaux/35 bg-blanc px-6 py-8 text-center transition hover:border-bordeaux">
-                        <Camera className="h-6 w-6 text-bordeaux" />
-                        <span className="mt-2 font-display text-xl text-encre">
-                          Choisir vos photos
-                        </span>
-                        <input
-                          type="file"
-                          multiple
-                          accept="image/*"
-                          className="sr-only"
-                          onChange={(e) => {
-                            const files = Array.from(e.target.files ?? []);
-                            if (files.length === 0) return;
-                            files.slice(0, 4).forEach((file) => {
-                              const reader = new FileReader();
-                              reader.onload = () => {
-                                addMediaContribution({
-                                  authorName:
-                                    (photoAuthor || visitorName).trim() ||
-                                    "Invité",
-                                  chapterSlug: photoChapter,
-                                  mediaType: "photo",
-                                  fileName: file.name,
-                                  previewUrl:
-                                    typeof reader.result === "string"
-                                      ? reader.result
-                                      : "/media/mairie/mairie-37.jpg",
-                                });
-                              };
-                              reader.readAsDataURL(file);
-                            });
-                            setPhotoDone(true);
-                          }}
-                        />
-                      </label>
-
-                      <div className="text-right">
-                        <Link
-                          href="/souvenirs-invites"
-                          onClick={onCloseModal}
-                          className="text-xs text-taupe underline underline-offset-4 hover:text-bordeaux"
-                        >
-                          QR Code de table &amp; vidéos →
-                        </Link>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
               {/* ---- REAL MAIRIE VIDEO CINEMA MODAL ---- */}
-              {(activeModal === "cinema1" || activeModal === "cinema2") && (
+              {(activeModal === "cinema1" ||
+                activeModal === "cinema2" ||
+                activeModal === "cinema3") && (
                 <div>
                   <p className="script text-3xl text-bordeaux">
                     Souvenir filmé · Mairie
@@ -442,34 +336,37 @@ export function ImmersiveModals({
                   <h2 className="t-2 mt-1 text-encre">
                     {activeModal === "cinema1"
                       ? "Mariage Civil — Film I"
-                      : "Mariage Civil — Film II"}
+                      : activeModal === "cinema2"
+                        ? "Mariage Civil — Film II"
+                        : "Mariage Civil — Film III"}
                   </h2>
                   <div className="relative mt-5 aspect-video w-full overflow-hidden rounded-2xl bg-bordeaux-nuit">
                     <video
                       src={
                         activeModal === "cinema1"
                           ? "/media/mairie/video1mairie.mp4"
-                          : "/media/mairie/video2mairie.mp4"
+                          : activeModal === "cinema2"
+                            ? "/media/mairie/video2mairie.mp4"
+                            : "/media/video-officielle.mp4"
                       }
                       poster={
                         activeModal === "cinema1"
                           ? "/media/mairie/mairie-37.jpg"
-                          : "/media/mairie/mairie-55.jpg"
+                          : activeModal === "cinema2"
+                            ? "/media/mairie/mairie-55.jpg"
+                            : "/media/mairie/mairie-12.jpg"
                       }
                       controls
                       autoPlay
                       playsInline
                       onPlay={() => pauseSound()}
-                      className="size-full object-contain bg-black"
+                      className="size-full bg-black object-contain"
                     />
                   </div>
                   <div className="mt-5 flex items-center justify-between">
                     <button
                       type="button"
-                      onClick={() => {
-                        /* Switch between the two real videos via /films or close */
-                        onCloseModal();
-                      }}
+                      onClick={onCloseModal}
                       className="text-xs text-taupe underline underline-offset-4 hover:text-bordeaux"
                     >
                       Fermer la projection

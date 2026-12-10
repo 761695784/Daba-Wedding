@@ -12,7 +12,6 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { DemoWatermarkTag } from "@/components/shared/DemoWatermarkTag";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 
 export function EditorialGallery() {
@@ -133,7 +132,7 @@ export function EditorialGallery() {
         {/* Ceremony Filter Bar */}
         <div className="mt-8 flex flex-wrap items-center gap-2">
           {[
-            { key: "all", label: `Tout (${publishedMedia.length})` },
+            { key: "all", label: "Tout" },
             { key: "featured", label: "Mises en avant" },
             ...data.chapters
               .filter((c) => c.status !== "draft")
@@ -168,11 +167,11 @@ export function EditorialGallery() {
           <div className="mt-14 border border-brass/35 bg-paper p-12 text-center">
             <Sparkles className="mx-auto h-6 w-6 text-brass-deep" />
             <p className="mt-4 font-display text-3xl italic text-ink">
-              Aucun cliché publié pour ce filtre pour le moment.
+              Cet album s&apos;ouvrira très bientôt.
             </p>
             <p className="mt-2 text-xs text-ink-muted">
-              Importez de nouvelles photographies dans l&apos;administration
-              pour les voir apparaître instantanément ici.
+              Les photographies de cette célébration viendront enrichir cet
+              écrin dès le 16 janvier 2027.
             </p>
           </div>
         ) : (
@@ -201,12 +200,6 @@ export function EditorialGallery() {
                     className="object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-indigo-night/80 via-indigo-night/10 to-transparent opacity-75 transition-opacity duration-500 group-hover:opacity-95" />
-
-                  {item.isDemoMedia && (
-                    <div className="absolute right-3 top-3">
-                      <DemoWatermarkTag label="Démo" />
-                    </div>
-                  )}
 
                   <div className="absolute inset-x-0 bottom-0 p-5 text-paper">
                     <p className="font-mono text-[9.5px] uppercase tracking-[0.24em] text-brass-glow">
@@ -253,9 +246,8 @@ export function EditorialGallery() {
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between gap-4">
-            <span className="font-mono text-xs tracking-[0.22em] text-brass-glow">
-              {String(activeIdx + 1).padStart(2, "0")} /{" "}
-              {String(filtered.length).padStart(2, "0")}
+            <span className="font-mono text-xs uppercase tracking-[0.22em] text-brass-glow">
+              Daba &amp; Daniel
             </span>
 
             <div className="flex items-center gap-2">

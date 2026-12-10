@@ -6,7 +6,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Lock,
   MailOpen,
   Menu,
   Volume2,
@@ -82,20 +81,6 @@ const INDEX_ITEMS: NavIndexItem[] = [
     href: "/livre-dor",
     previewImage: "/media/mairie/mairie-03.jpg",
   },
-  {
-    num: "08",
-    label: "Souvenirs des Invités",
-    subtitle: "Déposez vos photos & QR Code de table",
-    href: "/souvenirs-invites",
-    previewImage: "/media/mairie/mairie-42.jpg",
-  },
-  {
-    num: "09",
-    label: "Remerciements & Lettres d'Avenir",
-    subtitle: "Gratitude des mariés & capsules temporelles",
-    href: "/remerciements",
-    previewImage: "/media/mairie/mairie-01.jpg",
-  },
 ];
 
 export function EditorialNav() {
@@ -110,10 +95,12 @@ export function EditorialNav() {
 
   const isDarkHeroRoute =
     pathname === "/" ||
+    pathname === "/histoire" ||
+    pathname === "/livre-dor" ||
+    pathname === "/souhaits-daba-daniel" ||
     pathname === "/invitation" ||
     pathname.startsWith("/invitation/") ||
     pathname === "/films" ||
-    pathname === "/lettres-avenir" ||
     pathname.startsWith("/chapitres/");
 
   useEffect(() => {
@@ -388,15 +375,7 @@ export function EditorialNav() {
                   </div>
 
                   <div className="space-y-4">
-                    <Link
-                      href="/lettres-avenir"
-                      onClick={() => setMenuOpen(false)}
-                      className="inline-flex items-center gap-3 rounded-full border border-blanc/18 bg-blanc/5 px-5 py-3 text-xs text-blanc/85 transition hover:border-champagne-clair hover:text-champagne-clair"
-                    >
-                      <Lock className="h-4 w-4 text-champagne-clair" />
-                      <span>Lettres pour l&apos;avenir</span>
-                    </Link>
-                    <p className="text-xs leading-relaxed text-blanc/55">
+                    <p className="text-xs leading-relaxed text-blanc/60">
                       Daba Diarra &amp; Daniel Dione · Samedi 16 janvier 2027 ·
                       Église Universelle Parcelles &amp; Notre Dame du Liban
                     </p>

@@ -7,18 +7,15 @@ import type { MediaItem } from "@/types/wedding";
 
 interface GalleryShowcaseBandProps {
   photos: MediaItem[];
-  totalCount: number;
   onOpenLightbox: (photo: MediaItem) => void;
 }
 
 /**
  * VITRINE GALERIE IMMERSIVE SUR LA PAGE D'ACCUEIL
- * Ruban cinématique vivant à double défilement qui met en vedette les vraies photos
- * et donne immédiatement envie d'ouvrir la galerie complète (69 photos).
+ * Ruban cinématique vivant à double défilement mettant en vedette les vraies photos.
  */
 export function GalleryShowcaseBand({
   photos,
-  totalCount,
   onOpenLightbox,
 }: GalleryShowcaseBandProps) {
   const row1 = photos.slice(0, 8);
@@ -42,7 +39,7 @@ export function GalleryShowcaseBand({
 
         <Link href="/galeries" className="btn btn-primary shrink-0">
           <Images className="h-4 w-4" />
-          <span>Ouvrir la galerie · {totalCount} photos</span>
+          <span>Ouvrir la galerie</span>
           <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

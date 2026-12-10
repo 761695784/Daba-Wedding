@@ -24,7 +24,6 @@ export function FullscreenEmbossedEnvelope({
   recipientLabel,
   onSealTap,
   onOpened,
-  onSkip,
 }: FullscreenEmbossedEnvelopeProps) {
   const [phase, setPhase] = useState<"sealed" | "breaking" | "parting">("sealed");
 
@@ -575,17 +574,6 @@ export function FullscreenEmbossedEnvelope({
               Daba Diarra &amp; Daniel Dione · 16 Janvier 2027
             </p>
           </motion.div>
-
-          {/* Discreet accessibility skip in top-right */}
-          {onSkip && phase === "sealed" && (
-            <button
-              type="button"
-              onClick={onSkip}
-              className="absolute right-6 top-6 z-50 rounded-full border border-champagne-clair/30 bg-bordeaux-nuit/50 px-4 py-1.5 text-[10.5px] uppercase tracking-[0.2em] text-champagne-clair/80 backdrop-blur-sm transition hover:border-champagne-clair hover:text-champagne-clair"
-            >
-              Passer
-            </button>
-          )}
         </motion.div>
       )}
     </AnimatePresence>

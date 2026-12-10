@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Clock, Film, Play, X } from "lucide-react";
-import { DemoWatermarkTag } from "@/components/shared/DemoWatermarkTag";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 import type { VideoFilm } from "@/types/wedding";
 
@@ -50,12 +49,6 @@ export function CinemaRoom() {
                 className="object-cover object-[65%_25%] transition-transform duration-1000 group-hover:scale-[1.03]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-indigo-night/92 via-indigo-night/40 to-indigo-night/25" />
-
-              {featuredFilm.isDemoMedia && (
-                <div className="absolute right-4 top-4">
-                  <DemoWatermarkTag label="Affiche de démonstration" />
-                </div>
-              )}
 
               {/* Center Play Medallion */}
               <div className="absolute inset-0 flex items-center justify-center">
@@ -181,12 +174,11 @@ export function CinemaRoom() {
                     strokeWidth={1.3}
                   />
                   <p className="mt-4 font-display text-3xl italic text-paper">
-                    Projection prête pour le film officiel
+                    Bientôt à l&apos;affiche
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-paper/75">
-                    Cet espace cinéma accueillera le fichier vidéo monté (MP4,
-                    streaming HLS ou lien privé) dès sa publication depuis
-                    l&apos;atelier d&apos;administration.
+                    Les images filmées de cette célébration seront projetées ici
+                    dès après le 16 janvier 2027.
                   </p>
                 </div>
               </div>

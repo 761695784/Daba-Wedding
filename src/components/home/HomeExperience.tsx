@@ -5,11 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Camera,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   Feather,
-  Headphones,
   Images,
   MapPin,
   Play,
@@ -31,6 +30,7 @@ import {
   type InlineModalType,
 } from "@/components/immersive/QuickActionModal";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
+import { WEDDING_VENUE_MAPS } from "@/lib/data/demo-data";
 import type { MediaItem } from "@/types/wedding";
 
 const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
@@ -280,13 +280,13 @@ export function HomeExperience() {
                 transition={{ delay: 0.25, duration: 0.8, ease: EASE_EXPO }}
                 className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3"
               >
-                <Link href="/galeries" className="btn btn-primary text-sm">
-                  <Images className="h-4 w-4" />
-                  <span>Voir la galerie ({publishedMedia.length})</span>
-                </Link>
-                <a href="#invitation-3d" className="btn btn-ghost text-sm">
+                <a href="#invitation-3d" className="btn btn-primary text-sm">
                   Ouvrir l&apos;invitation
                 </a>
+                <Link href="/galeries" className="btn btn-ghost text-sm">
+                  <Images className="h-4 w-4" />
+                  <span>Voir la galerie</span>
+                </Link>
                 <button
                   type="button"
                   onClick={() => setActiveModal("guestbook")}
@@ -502,10 +502,7 @@ export function HomeExperience() {
                     />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="script text-3xl text-bordeaux">Daba</span>
-                      <Headphones className="h-3.5 w-3.5 text-taupe" />
-                    </div>
+                    <span className="script text-3xl text-bordeaux">Daba</span>
                     <p className="mt-1 font-display text-lg italic leading-relaxed text-encre">
                       « {currentQuestion.dabaAnswer.text} »
                     </p>
@@ -523,12 +520,9 @@ export function HomeExperience() {
                     />
                   </div>
                   <div>
-                    <div className="flex items-center gap-2">
-                      <span className="script text-3xl text-bordeaux">
-                        Daniel
-                      </span>
-                      <Headphones className="h-3.5 w-3.5 text-taupe" />
-                    </div>
+                    <span className="script text-3xl text-bordeaux">
+                      Daniel
+                    </span>
                     <p className="mt-1 font-display text-lg italic leading-relaxed text-encre">
                       « {currentQuestion.danielAnswer.text} »
                     </p>
@@ -590,8 +584,7 @@ export function HomeExperience() {
               Le Mariage <em className="italic text-champagne-clair">Civil</em>
             </h2>
             <p className="mt-2 text-xs uppercase tracking-[0.24em] text-champagne-clair/85">
-              Parcelles Assainies, Dakar · {allMairiePhotos.length} photos &amp; 2
-              vidéos
+              Centre d&apos;État Civil · Parcelles Assainies, Dakar
             </p>
           </div>
 
@@ -600,9 +593,9 @@ export function HomeExperience() {
             onOpenLightbox={(p) => setLightboxPhoto(p)}
           />
 
-          {/* 2 Real Playable Mairie Videos */}
-          <div className="mx-auto mt-14 max-w-4xl">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {/* Real Playable Mairie Videos */}
+          <div className="mx-auto mt-14 max-w-5xl">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
               {[
                 {
                   modal: "cinema1" as const,
@@ -614,26 +607,31 @@ export function HomeExperience() {
                   title: "Film de la Mairie · II",
                   poster: "/media/mairie/mairie-55.jpg",
                 },
+                {
+                  modal: "cinema3" as const,
+                  title: "Film de la Mairie · III",
+                  poster: "/media/mairie/mairie-12.jpg",
+                },
               ].map((vid) => (
                 <button
                   key={vid.modal}
                   type="button"
                   onClick={() => setActiveModal(vid.modal)}
-                  className="group relative aspect-[16/9] w-full overflow-hidden rounded-3xl border border-champagne-clair/40 bg-bordeaux-nuit text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+                  className="group relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-champagne-clair/40 bg-bordeaux-nuit text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
                 >
                   <Image
                     src={vid.poster}
                     alt={vid.title}
                     fill
-                    sizes="(min-width: 640px) 44vw, 92vw"
+                    sizes="(min-width: 640px) 30vw, 92vw"
                     className="object-cover object-top opacity-80 transition duration-700 group-hover:scale-105 group-hover:opacity-95"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-nuit/90 via-bordeaux-nuit/20 to-transparent" />
-                  <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-champagne-clair/80 bg-bordeaux-nuit/65 text-champagne-clair backdrop-blur-md transition duration-500 group-hover:scale-110 group-hover:bg-blanc group-hover:text-bordeaux">
-                    <Play className="ml-1 h-6 w-6" />
+                  <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-champagne-clair/80 bg-bordeaux-nuit/65 text-champagne-clair backdrop-blur-md transition duration-500 group-hover:scale-110 group-hover:bg-blanc group-hover:text-bordeaux">
+                    <Play className="ml-0.5 h-5 w-5" />
                   </span>
-                  <div className="absolute inset-x-0 bottom-0 p-5">
-                    <p className="font-display text-2xl italic text-blanc">
+                  <div className="absolute inset-x-0 bottom-0 p-4">
+                    <p className="font-display text-xl italic text-blanc">
                       {vid.title}
                     </p>
                   </div>
@@ -649,7 +647,6 @@ export function HomeExperience() {
          ===================================================================== */}
       <GalleryShowcaseBand
         photos={galleryShowcasePhotos}
-        totalCount={publishedMedia.length}
         onOpenLightbox={(p) => setLightboxPhoto(p)}
       />
 
@@ -688,27 +685,41 @@ export function HomeExperience() {
                 <em className="italic text-champagne-clair">Religieux</em>
               </h2>
 
-              <div className="mt-7 inline-flex flex-col items-center gap-2 rounded-2xl border border-champagne-clair/35 bg-bordeaux-nuit/40 px-6 py-5 backdrop-blur-sm lg:items-start">
+              <div className="mt-7 inline-flex flex-col items-center gap-2.5 rounded-2xl border border-champagne-clair/35 bg-bordeaux-nuit/40 px-6 py-5 backdrop-blur-sm lg:items-start">
                 <p className="font-display text-2xl text-blanc sm:text-3xl">
                   Samedi 16 janvier 2027 · 16h00
                 </p>
-                <p className="inline-flex items-center gap-2 text-sm text-champagne-clair">
-                  <MapPin className="h-4 w-4" />
+                <a
+                  href={WEDDING_VENUE_MAPS.eglise}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm text-champagne-clair underline decoration-champagne-clair/45 underline-offset-4 transition hover:text-blanc"
+                >
+                  <MapPin className="h-4 w-4 shrink-0" />
                   <span>Église Universelle Parcelles, Dakar</span>
-                </p>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+                </a>
               </div>
 
               <p className="script mt-8 text-3xl text-champagne-clair sm:text-4xl">
                 « Genèse 2 : 18 »
               </p>
 
-              <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-blanc/25 bg-bordeaux-nuit/30 px-4 py-2 text-xs text-blanc/85 backdrop-blur-sm">
-                <Sparkles className="h-3.5 w-3.5 text-champagne-clair" />
-                <span>
-                  L&apos;album de la bénédiction s&apos;ouvrira ici dès la
-                  célébration
-                </span>
-              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
+                <a
+                  href={WEDDING_VENUE_MAPS.eglise}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary text-sm"
+                >
+                  <MapPin className="h-4 w-4" />
+                  <span>Itinéraire vers l&apos;Église</span>
+                </a>
+                <p className="inline-flex items-center gap-2 rounded-full border border-blanc/25 bg-bordeaux-nuit/30 px-4 py-2 text-xs text-blanc/85 backdrop-blur-sm">
+                  <Sparkles className="h-3.5 w-3.5 text-champagne-clair" />
+                  <span>L&apos;album s&apos;ouvrira ici dès la bénédiction</span>
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -737,6 +748,18 @@ export function HomeExperience() {
             <p className="mt-2 text-xs uppercase tracking-[0.24em] text-champagne-clair/85">
               Samedi 16 janvier 2027 · Réception &amp; Célébration
             </p>
+            <div className="mt-5 flex justify-center">
+              <a
+                href={WEDDING_VENUE_MAPS.reception}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-champagne-clair/45 bg-bordeaux-nuit/50 px-5 py-2.5 text-xs font-medium text-champagne-clair backdrop-blur-sm transition hover:bg-blanc hover:text-bordeaux"
+              >
+                <MapPin className="h-3.5 w-3.5" />
+                <span>Localisation · Salle Notre Dame du Liban</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            </div>
           </div>
 
           <ReceptionDeck3D
@@ -772,7 +795,7 @@ export function HomeExperience() {
           <div className="mt-12 flex flex-wrap justify-center gap-3.5">
             <Link href="/galeries" className="btn btn-primary">
               <Images className="h-4 w-4" />
-              <span>Galerie ({publishedMedia.length} photos)</span>
+              <span>Voir la galerie</span>
             </Link>
             <button
               type="button"
@@ -781,14 +804,6 @@ export function HomeExperience() {
             >
               <Feather className="h-4 w-4" />
               <span>Livre d&apos;or</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveModal("photos")}
-              className="btn btn-ghost"
-            >
-              <Camera className="h-4 w-4" />
-              <span>Vos photos</span>
             </button>
             <Link href="/films" className="btn btn-ghost">
               <Play className="h-4 w-4" />

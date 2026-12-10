@@ -6,18 +6,16 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import {
   ArrowRight,
-  CalendarPlus,
+  ExternalLink,
   Images,
   MapPin,
   RotateCcw,
-  ShieldCheck,
 } from "lucide-react";
 import { Monogram } from "@/components/brand/Monogram";
-import { DemoWatermarkTag } from "@/components/shared/DemoWatermarkTag";
 import { GoldDustCanvas } from "@/components/home/GoldDustCanvas";
 import { FullscreenEmbossedEnvelope } from "@/components/immersive/FullscreenEmbossedEnvelope";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
-import { generateICSFile } from "@/lib/data/repository";
+import { WEDDING_VENUE_MAPS } from "@/lib/data/demo-data";
 
 interface InteractiveInvitationProps {
   token?: string;
@@ -47,26 +45,6 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
       )
     : data.chapters.filter((ch) => ch.status !== "draft");
 
-  const handleDownloadICS = () => {
-    const ics = generateICSFile({
-      title: "Mariage de Daba Diarra & Daniel Dione",
-      description:
-        "Samedi 16 janvier 2027 à 16h à l'Église Universelle Parcelles, suivi de la réception à la salle Notre Dame du Liban, Dakar.",
-      location: "Église Universelle Parcelles & Notre Dame du Liban, Dakar",
-      startUTC: "20270116T160000Z",
-      endUTC: "20270116T233000Z",
-    });
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "mariage-daba-et-daniel-2027.ics";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
-
   return (
     <div className="on-dark relative min-h-[100svh] overflow-hidden bg-maison-nuit px-5 pb-24 pt-28 text-blanc sm:px-8 lg:px-12 lg:pt-32">
       {/* Fullscreen Embossed Crimson Envelope Opening right over the invitation card */}
@@ -91,7 +69,7 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
               : { opacity: 1, scale: 1 }
           }
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-[2rem] border border-champagne/55 bg-ivoire text-encre shadow-[0_36px_110px_rgba(0,0,0,0.55)]"
+          className="on-light relative overflow-hidden rounded-[2rem] border border-champagne/55 bg-ivoire text-encre shadow-[0_36px_110px_rgba(0,0,0,0.55)]"
         >
           <div className="pointer-events-none absolute inset-4 rounded-[1.5rem] border border-champagne/40 sm:inset-6" />
 
@@ -112,10 +90,31 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
               <p className="font-display text-2xl text-encre sm:text-3xl">
                 {data.settings.weddingDateDisplay}
               </p>
-              <p className="mt-2 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-brun">
-                <MapPin className="h-3.5 w-3.5 text-bordeaux" />
-                <span>Église Universelle Parcelles · Salle Notre Dame du Liban</span>
-              </p>
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs uppercase tracking-[0.16em] text-brun">
+                <a
+                  href={WEDDING_VENUE_MAPS.eglise}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-bordeaux underline decoration-bordeaux/35 underline-offset-4 transition hover:text-encre"
+                >
+                  <MapPin className="h-3.5 w-3.5 shrink-0" />
+                  <span>Église Universelle Parcelles</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+                <span aria-hidden="true" className="text-taupe">
+                  ·
+                </span>
+                <a
+                  href={WEDDING_VENUE_MAPS.reception}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-bordeaux underline decoration-bordeaux/35 underline-offset-4 transition hover:text-encre"
+                >
+                  <MapPin className="h-3.5 w-3.5 shrink-0" />
+                  <span>Salle Notre Dame du Liban</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+              </div>
             </div>
 
             <div className="relative mx-auto mt-9 aspect-[16/9] max-w-xl overflow-hidden rounded-2xl shadow-lg">
@@ -126,11 +125,6 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
                 sizes="(min-width: 768px) 620px, 92vw"
                 className="object-cover object-[50%_20%]"
               />
-              {data.couple.isDemoMedia && (
-                <div className="absolute bottom-3 right-3">
-                  <DemoWatermarkTag label="Visuel temporaire" />
-                </div>
-              )}
             </div>
 
             <div className="mx-auto mt-9 max-w-xl text-center">
@@ -146,41 +140,52 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
 
             <div className="mx-auto mt-10 max-w-xl border-y border-bordeaux/12 py-6">
               <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {invitedChapters.map((ch) => (
-                  <li
-                    key={ch.id}
-                    className="rounded-2xl bg-blanc p-4 shadow-[0_6px_20px_rgba(80,34,18,0.05)]"
-                  >
-                    <p className="text-[10.5px] uppercase tracking-[0.18em] text-bordeaux">
-                      Chapitre {ch.romanNumeral} · {ch.dateLabel}
-                    </p>
-                    <p className="mt-1 font-display text-lg text-encre">
-                      {ch.title}
-                    </p>
-                    <p className="mt-0.5 text-xs text-brun">{ch.venueLabel}</p>
-                  </li>
-                ))}
+                {invitedChapters.map((ch) => {
+                  const mapHref =
+                    ch.slug === "mariage-religieux"
+                      ? WEDDING_VENUE_MAPS.eglise
+                      : ch.slug === "la-reception"
+                        ? WEDDING_VENUE_MAPS.reception
+                        : null;
+
+                  return (
+                    <li
+                      key={ch.id}
+                      className="rounded-2xl bg-blanc p-4 shadow-[0_6px_20px_rgba(80,34,18,0.05)]"
+                    >
+                      <p className="text-[10.5px] uppercase tracking-[0.18em] text-bordeaux">
+                        Chapitre {ch.romanNumeral} · {ch.dateLabel}
+                      </p>
+                      <p className="mt-1 font-display text-lg text-encre">
+                        {ch.title}
+                      </p>
+                      <p className="mt-0.5 text-xs text-brun">{ch.venueLabel}</p>
+                      {mapHref && (
+                        <a
+                          href={mapHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-bordeaux underline decoration-bordeaux/35 underline-offset-4 hover:text-encre"
+                        >
+                          <MapPin className="h-3 w-3" />
+                          <span>Ouvrir sur Google Maps</span>
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
               <Link href="/galeries" className="btn btn-primary text-sm">
                 <Images className="h-4 w-4" />
                 <span>Découvrir la galerie</span>
               </Link>
 
-              <button
-                type="button"
-                onClick={handleDownloadICS}
-                className="btn btn-ghost text-sm"
-              >
-                <CalendarPlus className="h-4 w-4" />
-                <span>Calendrier (.ics)</span>
-              </button>
-
               <Link href="/" className="btn btn-ghost text-sm">
                 <span>Explorer le site</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
 
@@ -196,33 +201,6 @@ export function InteractiveInvitation({ token }: InteractiveInvitationProps) {
             </div>
           </div>
         </motion.article>
-
-        {/* Demo Personalized Links Switcher */}
-        <div className="mt-12 rounded-2xl border border-champagne-clair/20 bg-bordeaux/35 p-5 text-xs text-blanc/75 backdrop-blur-sm">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-champagne-clair" />
-            <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-champagne-clair">
-                Liens individuels de démonstration
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {data.invitations.slice(0, 3).map((inv) => (
-                  <Link
-                    key={inv.id}
-                    href={`/invitation/${inv.token}`}
-                    className={`rounded-full border px-3.5 py-1.5 text-xs transition ${
-                      token === inv.token
-                        ? "border-champagne-clair bg-champagne-clair/20 text-champagne-clair"
-                        : "border-blanc/25 text-blanc/80 hover:border-champagne-clair"
-                    }`}
-                  >
-                    {inv.guestName}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );

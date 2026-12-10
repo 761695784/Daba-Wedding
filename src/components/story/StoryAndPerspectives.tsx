@@ -3,17 +3,21 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowDown,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Headphones,
-  Info,
-  Mic,
-  Volume2,
+  Heart,
+  Sparkles,
 } from "lucide-react";
+import { Monogram } from "@/components/brand/Monogram";
+import { LuxuryRedBackdrop } from "@/components/immersive/LuxuryRedBackdrop";
+import { GoldDustCanvas } from "@/components/home/GoldDustCanvas";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
+
+const EASE_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export function StoryAndPerspectives() {
   const { data } = useWeddingStore();
@@ -27,151 +31,224 @@ export function StoryAndPerspectives() {
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [viewMode, setViewMode] = useState<"mirror" | "all">("mirror");
-  const [activeAudioSlot, setActiveAudioSlot] = useState<string | null>(null);
 
   const currentQuestion = questions[activeIndex] ?? questions[0];
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev === 0 ? questions.length - 1 : prev - 1));
-    setActiveAudioSlot(null);
   };
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev === questions.length - 1 ? 0 : prev + 1));
-    setActiveAudioSlot(null);
   };
 
   return (
-    <div className="bg-paper text-ink">
+    <div className="bg-blanc text-encre">
       {/* ===================================================================
-          ACT I — OPENING MONOGRAPH HEADER
+          ACTE I — OUVERTURE COUTURE VELOURS BORDEAUX & PORTRAIT DU COUPLE
          =================================================================== */}
-      <section className="relative overflow-hidden border-b border-ink/10 bg-paper-grain pb-20 pt-28 sm:pb-28 sm:pt-36">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.34em] text-brass-deep">
-                Le Récit de Daba &amp; Daniel
-              </p>
-              <h1 className="mt-4 font-display text-5xl font-light leading-[1.03] text-ink sm:text-7xl">
-                Comment deux chemins deviennent{" "}
-                <span className="italic text-brass-deep">une seule maison.</span>
-              </h1>
-              <p className="mt-6 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-                Cet espace narratif a été dessiné comme un livre illustré
-                évolutif : une chronique de leur rencontre jusqu&apos;à la
-                promesse du 16 janvier 2027, suivie de leurs regards croisés sur
-                les onze questions qui racontent leur amour à deux voix.
-              </p>
+      <section className="on-dark relative flex min-h-[92svh] items-center overflow-hidden bg-maison-nuit pb-20 pt-28 text-blanc sm:pb-28 sm:pt-36">
+        <LuxuryRedBackdrop variant="nuit" />
+        <GoldDustCanvas className="opacity-45" />
 
-              <div className="mt-6 flex items-start gap-3 border border-brass/35 bg-stone/65 p-4 text-xs leading-relaxed text-ink-muted">
-                <Info className="mt-0.5 h-4 w-4 shrink-0 text-brass-deep" />
-                <p>
-                  <strong className="font-medium text-ink">
-                    Récit provisoire :
-                  </strong>{" "}
-                  ces lignes accompagnent leurs vraies photographies en
-                  attendant l&apos;intégration des mots personnels de Daba et
-                  Daniel.
-                </p>
-              </div>
+        <div className="shell relative z-10">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Editorial Narrative Opening */}
+            <div className="lg:col-span-6">
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: EASE_EXPO }}
+                className="script text-4xl text-champagne-clair sm:text-5xl"
+              >
+                Il y a deux ans…
+              </motion.p>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.08, duration: 0.85, ease: EASE_EXPO }}
+                className="t-hero mt-2 font-normal text-blanc"
+              >
+                Une histoire de{" "}
+                <em className="italic text-champagne-clair">foi,</em> de vérité
+                et de fidélité.
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.16, duration: 0.85, ease: EASE_EXPO }}
+                className="mt-6 max-w-xl text-base leading-relaxed text-blanc/80 sm:text-lg"
+              >
+                Pas un simple coup de foudre, mais la rencontre profonde de deux
+                caractères qui se reconnaissent, des fous rires aux épreuves
+                surmontées main dans la main, jusqu&apos;aux liens sacrés du
+                mariage.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.26, duration: 0.8, ease: EASE_EXPO }}
+                className="mt-9 flex flex-wrap items-center gap-3.5"
+              >
+                <a href="#chronique" className="btn btn-primary text-sm">
+                  <span>Lire leur chronique</span>
+                  <ArrowDown className="h-4 w-4" />
+                </a>
+                <a href="#regards-croises" className="btn btn-ghost text-sm">
+                  <span>Les deux regards</span>
+                </a>
+              </motion.div>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden border border-ink/12 bg-stone">
+            {/* Layered Couture Arch Portraits */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ delay: 0.14, duration: 0.95, ease: EASE_EXPO }}
+              className="relative mx-auto w-full max-w-[490px] lg:col-span-6 lg:justify-self-end"
+            >
+              {/* Main Arched Portrait */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-[16rem] rounded-b-[2.5rem] border border-champagne-clair/45 bg-bordeaux-nuit shadow-[0_36px_100px_rgba(12,2,5,0.65)]">
                 <Image
                   src="/media/mairie/mairie-12.jpg"
                   alt="Daba Diarra et Daniel Dione marchant main dans la main"
                   fill
                   priority
-                  sizes="(min-width: 1024px) 42vw, 100vw"
+                  sizes="(min-width: 1024px) 490px, 92vw"
+                  className="object-cover object-top"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-bordeaux-nuit/75 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-6 text-center">
+                  <p className="script text-3xl text-champagne-clair">
+                    Daba &amp; Daniel
+                  </p>
+                  <p className="mt-0.5 text-[10.5px] uppercase tracking-[0.26em] text-blanc/80">
+                    Deux ans de chemin · Dakar
+                  </p>
+                </div>
+              </div>
+
+              {/* Floating Secondary Complicity Medallion */}
+              <div className="absolute -bottom-5 -left-4 hidden h-32 w-32 overflow-hidden rounded-full border-2 border-champagne-clair/75 bg-bordeaux-nuit shadow-[0_20px_50px_rgba(0,0,0,0.55)] sm:block md:-left-8 md:h-36 md:w-36">
+                <Image
+                  src="/media/dote/dote-02.jpg"
+                  alt="Complicité de Daba et Daniel"
+                  fill
+                  sizes="150px"
                   className="object-cover object-top"
                 />
               </div>
-            </div>
+
+              {/* Floating Monogram Crest */}
+              <div className="absolute -right-3 top-10 hidden h-20 w-20 items-center justify-center rounded-full border border-champagne-clair/45 bg-bordeaux-nuit/85 shadow-xl backdrop-blur-md sm:flex">
+                <Monogram tone="brass" size={44} />
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
       {/* ===================================================================
-          ACT II — CHRONIQUE ILLUSTRÉE (BOOK-MARGIN TIMELINE)
+          ACTE II — LA CHRONIQUE VIVANTE (BLANC PUR & IVOIRE COUTURE)
          =================================================================== */}
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="mb-14 flex flex-col justify-between gap-4 border-b border-ink/12 pb-8 sm:flex-row sm:items-end">
-            <div>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.3em] text-brass-deep">
-                Chronique narrative
-              </p>
-              <h2 className="mt-2 font-display text-3xl font-light text-ink sm:text-5xl">
-                Les pages de leur histoire
-              </h2>
-            </div>
-            <a
-              href="#regards-croises"
-              className="border-b border-ink pb-1 font-mono text-[11px] uppercase tracking-[0.22em] text-ink transition hover:border-brass hover:text-brass-deep"
-            >
-              Aller aux regards croisés ↓
-            </a>
+      <section
+        id="chronique"
+        className="scroll-mt-20 relative bg-blanc py-24 sm:py-32"
+      >
+        <div className="shell">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="script text-4xl text-bordeaux sm:text-5xl">
+              Les pages de leur vie
+            </p>
+            <h2 className="t-1 mt-1 text-encre">
+              De la rencontre{" "}
+              <em className="italic text-bordeaux">aux liens sacrés</em>
+            </h2>
+            <div className="weft-rule mx-auto mt-6 w-36" />
           </div>
 
-          <div className="space-y-16 lg:space-y-24">
+          <div className="relative mt-20 space-y-20 lg:space-y-28">
+            {/* Subtle vertical champagne thread on desktop */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-10 left-1/2 top-10 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-champagne/55 to-transparent lg:block"
+            />
+
             {milestones.map((m, idx) => {
               const reversed = idx % 2 === 1;
               return (
                 <motion.article
                   key={m.id}
-                  initial={{ opacity: 0, y: 26 }}
+                  initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14"
+                  viewport={{ once: true, amount: 0.22 }}
+                  transition={{ duration: 0.85, ease: EASE_EXPO }}
+                  className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16"
                 >
-                  {/* Number & Narrative */}
+                  {/* Center Golden Node on Desktop */}
                   <div
-                    className={`lg:col-span-6 ${reversed ? "lg:order-2" : ""}`}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 z-10 hidden h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-champagne bg-blanc text-bordeaux shadow-md lg:flex"
                   >
-                    <div className="flex items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.28em] text-brass-deep">
-                      <span>0{idx + 1}</span>
-                      <span className="h-px w-8 bg-brass/50" />
+                    <Heart className="h-4 w-4 fill-bordeaux/15" />
+                  </div>
+
+                  {/* Photo Frame */}
+                  <div
+                    className={`lg:col-span-6 ${
+                      reversed ? "lg:order-2 lg:pl-8" : "lg:pr-8"
+                    }`}
+                  >
+                    {m.imageUrl && (
+                      <div className="group relative aspect-[4/4.2] w-full overflow-hidden rounded-[2.2rem] bg-ivoire p-2.5 shadow-[0_24px_70px_rgba(80,34,18,0.12)] sm:aspect-[4/3.6]">
+                        <div className="relative h-full w-full overflow-hidden rounded-[1.7rem]">
+                          <Image
+                            src={m.imageUrl}
+                            alt={m.title}
+                            fill
+                            sizes="(min-width: 1024px) 44vw, 96vw"
+                            className="object-cover object-top transition-transform duration-1000 ease-out group-hover:scale-[1.04]"
+                          />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Narrative Column */}
+                  <div
+                    className={`lg:col-span-6 ${
+                      reversed ? "lg:order-1 lg:pr-10 lg:text-right" : "lg:pl-10"
+                    }`}
+                  >
+                    <div
+                      className={`flex items-center gap-3 text-xs uppercase tracking-[0.26em] text-bordeaux ${
+                        reversed ? "lg:justify-end" : ""
+                      }`}
+                    >
+                      <span className="font-display text-2xl font-normal italic text-champagne">
+                        0{idx + 1}
+                      </span>
+                      <span className="h-px w-8 bg-champagne/60" />
                       <span>{m.chapterCode}</span>
                     </div>
 
-                    <h3 className="mt-4 font-display text-3xl font-light text-ink sm:text-4xl">
-                      {m.title}
-                    </h3>
+                    <h3 className="t-2 mt-4 text-encre">{m.title}</h3>
 
-                    <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
+                    <p className="mt-2 text-xs uppercase tracking-[0.2em] text-taupe">
                       {m.periodLabel}
                       {m.locationLabel ? ` · ${m.locationLabel}` : ""}
                     </p>
 
-                    <p className="mt-5 text-sm leading-relaxed text-ink-muted sm:text-[15.5px]">
-                      {m.narrative}
+                    <p
+                      className={`mt-6 font-display text-xl italic leading-relaxed text-brun sm:text-2xl ${
+                        reversed ? "lg:ml-auto lg:max-w-xl" : "max-w-xl"
+                      }`}
+                    >
+                      « {m.narrative} »
                     </p>
-
-                    {m.isDemoContent && (
-                      <span className="mt-5 inline-block border border-ink/12 bg-stone/60 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-                        Emplacement prêt pour le texte authentique
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Image Plate */}
-                  <div
-                    className={`lg:col-span-6 ${reversed ? "lg:order-1" : ""}`}
-                  >
-                    {m.imageUrl && (
-                      <div className="relative aspect-[4/3] w-full overflow-hidden border border-ink/10 bg-stone">
-                        <Image
-                          src={m.imageUrl}
-                          alt={m.title}
-                          fill
-                          sizes="(min-width: 1024px) 46vw, 100vw"
-                          className="object-cover object-top"
-                        />
-                      </div>
-                    )}
                   </div>
                 </motion.article>
               );
@@ -181,38 +258,53 @@ export function StoryAndPerspectives() {
       </section>
 
       {/* ===================================================================
-          ACT III — DEUX PERSONNES, DEUX REGARDS (ALL 11 QUESTIONS + AUDIO SLOTS)
+          INTERLUDE CITATION — LA FORCE D'UN AMOUR VÉRITABLE
+         =================================================================== */}
+      <section className="bg-ivoire py-20 sm:py-24">
+        <div className="shell">
+          <div className="mx-auto max-w-3xl text-center">
+            <Sparkles className="mx-auto h-5 w-5 text-bordeaux" strokeWidth={1.4} />
+            <p className="mt-5 font-display text-3xl italic leading-snug text-encre sm:text-4xl">
+              « Lorsqu&apos;on s&apos;accroche à sa foi et à un amour véritable,
+              on surmonte tout et on va jusqu&apos;au bout. »
+            </p>
+            <p className="script mt-5 text-3xl text-bordeaux">
+              Daba &amp; Daniel
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================
+          ACTE III — DEUX PERSONNES, DEUX REGARDS (FOND BORDEAUX FILIGRANÉ)
          =================================================================== */}
       <section
         id="regards-croises"
-        className="scroll-mt-24 bg-woven-indigo py-20 text-paper sm:py-28 lg:py-36"
+        className="on-dark scroll-mt-20 relative overflow-hidden bg-maison-bordeaux py-24 text-blanc sm:py-32"
       >
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col justify-between gap-6 border-b border-paper/15 pb-10 lg:flex-row lg:items-end">
+        <LuxuryRedBackdrop variant="bordeaux" />
+
+        <div className="shell relative z-10">
+          {/* Header + View Mode Switcher */}
+          <div className="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:items-end lg:text-left">
             <div className="max-w-2xl">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.34em] text-brass-glow">
-                Deux personnes · Deux regards · Une seule histoire
+              <p className="script text-4xl text-champagne-clair sm:text-5xl">
+                Deux regards, une histoire
               </p>
-              <h2 className="mt-3 font-display text-4xl font-light text-paper sm:text-6xl">
+              <h2 className="t-1 mt-1 text-blanc">
                 Daba raconte,{" "}
-                <span className="italic text-brass-glow">Daniel répond</span>
+                <em className="italic text-champagne-clair">Daniel répond</em>
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-paper/70">
-                Les onze questions essentielles de leur histoire, présentées en
-                miroir. Chaque réponse peut associer leurs paroles écrites et
-                leurs véritables enregistrements vocaux.
-              </p>
             </div>
 
-            {/* View Toggle */}
-            <div className="flex items-center gap-2">
+            <div className="inline-flex rounded-full border border-champagne-clair/35 bg-bordeaux-nuit/50 p-1 backdrop-blur-sm">
               <button
                 type="button"
                 onClick={() => setViewMode("mirror")}
-                className={`border px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.2em] transition ${
+                className={`rounded-full px-5 py-2 text-xs font-medium tracking-[0.12em] uppercase transition ${
                   viewMode === "mirror"
-                    ? "border-brass bg-brass text-indigo-night"
-                    : "border-paper/20 text-paper/75 hover:border-brass/60"
+                    ? "bg-blanc text-bordeaux shadow-sm"
+                    : "text-blanc/80 hover:text-champagne-clair"
                 }`}
               >
                 Vue Miroir
@@ -220,33 +312,30 @@ export function StoryAndPerspectives() {
               <button
                 type="button"
                 onClick={() => setViewMode("all")}
-                className={`border px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.2em] transition ${
+                className={`rounded-full px-5 py-2 text-xs font-medium tracking-[0.12em] uppercase transition ${
                   viewMode === "all"
-                    ? "border-brass bg-brass text-indigo-night"
-                    : "border-paper/20 text-paper/75 hover:border-brass/60"
+                    ? "bg-blanc text-bordeaux shadow-sm"
+                    : "text-blanc/80 hover:text-champagne-clair"
                 }`}
               >
-                Les {questions.length} questions
+                Tout lire
               </button>
             </div>
           </div>
 
           {viewMode === "mirror" && currentQuestion ? (
             <div className="mt-12">
-              {/* Interactive Question Index Pills */}
+              {/* Theme Pills */}
               <div className="flex flex-wrap items-center justify-center gap-2">
                 {questions.map((q, idx) => (
                   <button
                     key={q.id}
                     type="button"
-                    onClick={() => {
-                      setActiveIndex(idx);
-                      setActiveAudioSlot(null);
-                    }}
-                    className={`border px-3 py-1.5 font-mono text-[10.5px] transition ${
+                    onClick={() => setActiveIndex(idx)}
+                    className={`rounded-full px-4 py-1.5 text-xs transition ${
                       idx === activeIndex
-                        ? "border-brass bg-brass/20 text-brass-glow"
-                        : "border-paper/15 text-paper/60 hover:border-paper/35 hover:text-paper"
+                        ? "bg-champagne-clair font-medium text-bordeaux-nuit shadow-sm"
+                        : "border border-blanc/20 bg-bordeaux-nuit/35 text-blanc/75 hover:border-champagne-clair/60 hover:text-blanc"
                     }`}
                   >
                     {String(idx + 1).padStart(2, "0")} · {q.theme}
@@ -254,133 +343,104 @@ export function StoryAndPerspectives() {
                 ))}
               </div>
 
-              {/* Active Question Banner */}
-              <div className="mx-auto mt-10 max-w-3xl text-center">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.3em] text-brass-glow">
-                  Question {String(activeIndex + 1).padStart(2, "0")} /{" "}
-                  {String(questions.length).padStart(2, "0")} —{" "}
-                  {currentQuestion.theme}
-                </p>
-                <h3 className="mt-3 font-display text-3xl font-light text-paper sm:text-5xl">
-                  {currentQuestion.question}
-                </h3>
-              </div>
+              {/* Animated Mirror Stage */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentQuestion.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.45, ease: EASE_EXPO }}
+                  className="mt-10"
+                >
+                  <div className="mx-auto max-w-3xl text-center">
+                    <p className="text-xs uppercase tracking-[0.28em] text-champagne-clair">
+                      Question {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                      {String(questions.length).padStart(2, "0")} ·{" "}
+                      {currentQuestion.theme}
+                    </p>
+                    <h3 className="t-2 mt-3 text-blanc">
+                      {currentQuestion.question}
+                    </h3>
+                  </div>
 
-              {/* Dual Mirror Cards */}
-              <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-                {(["daba", "daniel"] as const).map((speaker) => {
-                  const ans =
-                    speaker === "daba"
-                      ? currentQuestion.dabaAnswer
-                      : currentQuestion.danielAnswer;
-                  const portrait =
-                    speaker === "daba"
-                      ? data.couple.bridePortrait
-                      : data.couple.groomPortrait;
-                  const fullName =
-                    speaker === "daba"
-                      ? data.couple.brideFullName
-                      : data.couple.groomFullName;
-                  const slotKey = `${currentQuestion.id}-${speaker}`;
-                  const audioOpen = activeAudioSlot === slotKey;
+                  {/* Mirrored Luxury Cards */}
+                  <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+                    {(["daba", "daniel"] as const).map((speaker) => {
+                      const ans =
+                        speaker === "daba"
+                          ? currentQuestion.dabaAnswer
+                          : currentQuestion.danielAnswer;
+                      const portrait =
+                        speaker === "daba"
+                          ? data.couple.bridePortrait
+                          : data.couple.groomPortrait;
+                      const fullName =
+                        speaker === "daba"
+                          ? data.couple.brideFullName
+                          : data.couple.groomFullName;
 
-                  return (
-                    <div
-                      key={speaker}
-                      className="flex flex-col justify-between border border-paper/15 bg-indigo-velvet/75 p-7 sm:p-10"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between border-b border-paper/12 pb-6">
-                          <div className="flex items-center gap-4">
-                            <div className="relative h-20 w-16 overflow-hidden border border-brass/40">
+                      return (
+                        <article
+                          key={speaker}
+                          className="relative overflow-hidden rounded-[2rem] border border-champagne-clair/30 bg-bordeaux-nuit/65 p-8 shadow-[0_24px_65px_rgba(20,3,7,0.45)] backdrop-blur-md sm:p-11"
+                        >
+                          <div className="pointer-events-none absolute inset-3 rounded-[1.5rem] border border-champagne-clair/12" />
+
+                          <div className="relative z-10 flex items-center gap-4 border-b border-blanc/12 pb-6">
+                            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border-2 border-champagne-clair/80 shadow-md">
                               <Image
                                 src={portrait}
-                                alt={`Portrait éditorial temporaire — ${fullName}`}
+                                alt={fullName}
                                 fill
-                                sizes="80px"
-                                className="object-cover"
+                                sizes="64px"
+                                className={
+                                  speaker === "daba"
+                                    ? "object-cover object-top"
+                                    : "object-cover object-[22%_14%] scale-125"
+                                }
                               />
                             </div>
                             <div>
-                              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-brass-glow">
+                              <p className="text-[10.5px] uppercase tracking-[0.26em] text-champagne-clair/85">
                                 {speaker === "daba"
-                                  ? "Voix de la mariée"
-                                  : "Voix du marié"}
+                                  ? "Le regard de la mariée"
+                                  : "Le regard du marié"}
                               </p>
-                              <p className="mt-0.5 font-display text-2xl text-paper">
+                              <p className="font-display text-2xl text-blanc">
                                 {fullName}
                               </p>
                             </div>
                           </div>
-                          <span className="border border-paper/15 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-paper/65">
-                            {ans.isDemoPlaceholder ? "À intégrer" : "Authentique"}
-                          </span>
-                        </div>
 
-                        <p className="mt-7 font-display text-2xl italic leading-relaxed text-paper/92">
-                          « {ans.text} »
-                        </p>
-                      </div>
+                          <p className="relative z-10 mt-7 font-display text-2xl italic leading-relaxed text-blanc/95 sm:text-[1.7rem]">
+                            « {ans.text} »
+                          </p>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
 
-                      {/* Voice Recording Ready Module */}
-                      <div className="mt-8 border-t border-paper/12 pt-5">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActiveAudioSlot(audioOpen ? null : slotKey)
-                          }
-                          className="flex w-full items-center justify-between border border-brass/30 bg-indigo-night/60 px-4 py-3 text-left transition hover:border-brass"
-                        >
-                          <span className="flex items-center gap-3">
-                            {audioOpen ? (
-                              <Volume2 className="h-4 w-4 text-brass-glow" />
-                            ) : (
-                              <Headphones className="h-4 w-4 text-brass-glow" />
-                            )}
-                            <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-paper/85">
-                              {ans.audioUrl
-                                ? "Écouter la réponse vocale"
-                                : "Emplacement audio — Voix réelle prête"}
-                            </span>
-                          </span>
-                          <span className="font-mono text-[10px] text-brass-glow">
-                            {ans.audioDurationLabel ?? "Audio prêt"}
-                          </span>
-                        </button>
-                        {audioOpen && (
-                          <div className="mt-3 flex items-start gap-2.5 bg-paper/[0.04] p-3.5 text-xs text-paper/70">
-                            <Mic className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brass-glow" />
-                            <p>
-                              Lorsque vous enregistrerez la voix de{" "}
-                              {speaker === "daba" ? "Daba" : "Daniel"} (format
-                              MP3/M4A), l&apos;audio se lira directement ici
-                              pendant la lecture de sa réponse.
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Prev / Next Navigation */}
-              <div className="mt-10 flex items-center justify-between border-t border-paper/12 pt-6">
+              {/* Couture Prev / Next Controls */}
+              <div className="mt-10 flex items-center justify-between gap-4 border-t border-blanc/15 pt-7">
                 <button
                   type="button"
                   onClick={handlePrev}
-                  className="inline-flex items-center gap-2 border border-paper/20 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/85 transition hover:border-brass hover:text-brass-glow"
+                  className="btn btn-ghost text-xs sm:text-sm"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   <span>Précédente</span>
                 </button>
-                <span className="font-mono text-xs text-paper/60">
-                  {activeIndex + 1} / {questions.length}
+                <span className="text-xs tracking-[0.22em] text-champagne-clair">
+                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(questions.length).padStart(2, "0")}
                 </span>
                 <button
                   type="button"
                   onClick={handleNext}
-                  className="inline-flex items-center gap-2 border border-paper/20 px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/85 transition hover:border-brass hover:text-brass-glow"
+                  className="btn btn-ghost text-xs sm:text-sm"
                 >
                   <span>Suivante</span>
                   <ChevronRight className="h-4 w-4" />
@@ -388,38 +448,38 @@ export function StoryAndPerspectives() {
               </div>
             </div>
           ) : (
-            /* Complete 11-Question Editorial Compendium */
+            /* Complete Editorial Compendium */
             <div className="mt-12 space-y-6">
               {questions.map((q, idx) => (
                 <article
                   key={q.id}
-                  className="border border-paper/14 bg-indigo-velvet/60 p-6 sm:p-8"
+                  className="rounded-[2rem] border border-champagne-clair/25 bg-bordeaux-nuit/60 p-7 backdrop-blur-md sm:p-9"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-paper/12 pb-4">
-                    <h3 className="font-display text-2xl font-light text-paper sm:text-3xl">
-                      <span className="mr-3 font-mono text-xs text-brass-glow">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-blanc/12 pb-4">
+                    <h3 className="font-display text-2xl font-normal text-blanc sm:text-3xl">
+                      <span className="mr-3 text-sm text-champagne-clair">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       {q.question}
                     </h3>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-brass-glow/80">
+                    <span className="text-[10.5px] uppercase tracking-[0.24em] text-champagne-clair/80">
                       {q.theme}
                     </span>
                   </div>
-                  <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+                  <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brass-glow">
+                      <p className="script text-3xl text-champagne-clair">
                         Daba
                       </p>
-                      <p className="mt-2 font-display text-lg italic leading-relaxed text-paper/85">
+                      <p className="mt-1 font-display text-lg italic leading-relaxed text-blanc/90">
                         « {q.dabaAnswer.text} »
                       </p>
                     </div>
-                    <div className="md:border-l md:border-paper/12 md:pl-6">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-brass-glow">
+                    <div className="md:border-l md:border-blanc/12 md:pl-7">
+                      <p className="script text-3xl text-champagne-clair">
                         Daniel
                       </p>
-                      <p className="mt-2 font-display text-lg italic leading-relaxed text-paper/85">
+                      <p className="mt-1 font-display text-lg italic leading-relaxed text-blanc/90">
                         « {q.danielAnswer.text} »
                       </p>
                     </div>
@@ -429,18 +489,25 @@ export function StoryAndPerspectives() {
             </div>
           )}
 
-          {/* Bridge CTA to Chapters */}
-          <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-paper/15 pt-10 sm:flex-row">
-            <p className="font-display text-2xl italic text-paper/85">
-              Poursuivre le voyage vers les cérémonies du mariage
-            </p>
-            <Link
-              href="/chapitres"
-              className="inline-flex items-center gap-3 border border-brass bg-brass px-6 py-3.5 font-mono text-[11px] uppercase tracking-[0.22em] text-indigo-night transition hover:bg-brass-glow"
-            >
-              <span>Découvrir les chapitres</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+          {/* Bridge CTA */}
+          <div className="mt-16 flex flex-col items-center justify-between gap-5 border-t border-blanc/15 pt-10 text-center sm:flex-row sm:text-left">
+            <div>
+              <p className="script text-3xl text-champagne-clair">
+                La suite du voyage
+              </p>
+              <p className="font-display text-2xl text-blanc">
+                Découvrez les chapitres &amp; la galerie du mariage
+              </p>
+            </div>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link href="/chapitres" className="btn btn-primary text-sm">
+                <span>Voir les chapitres</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/galeries" className="btn btn-ghost text-sm">
+                <span>Ouvrir la galerie</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

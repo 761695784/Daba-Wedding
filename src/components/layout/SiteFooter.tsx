@@ -81,32 +81,19 @@ export function SiteFooter() {
               <Link href="/livre-dor" className="hover:text-champagne-clair">
                 Livre d&apos;or
               </Link>
-              <Link
-                href="/souvenirs-invites"
-                className="hover:text-champagne-clair"
-              >
-                Souvenirs invités
-              </Link>
-              <Link
-                href="/remerciements"
-                className="hover:text-champagne-clair"
-              >
-                Remerciements
-              </Link>
-              <Link
-                href="/lettres-avenir"
-                className="hover:text-champagne-clair"
-              >
-                Lettres d&apos;avenir
-              </Link>
             </div>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-blanc/12 pt-8 text-xs text-blanc/55 sm:flex-row sm:items-center">
           <p>
-            Daba Diarra &amp; Daniel Dione — Patrimoine numérique du mariage ·
-            Parcelles Assainies, Dakar.
+            <Link
+              href="/souhaits-daba-daniel"
+              className="cursor-default text-inherit no-underline focus-visible:outline-none"
+            >
+              Daba Diarra &amp; Daniel Dione — Patrimoine numérique du mariage ·
+              Parcelles Assainies, Dakar.
+            </Link>
           </p>
 
           {settings.showStudioSignature && (

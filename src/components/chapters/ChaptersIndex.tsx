@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
-import { DemoWatermarkTag } from "@/components/shared/DemoWatermarkTag";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
 import { CHAPTER_STATUS_META } from "@/lib/data/repository";
 
@@ -35,9 +34,6 @@ export function ChaptersIndex() {
         <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-2">
           {visibleChapters.map((ch) => {
             const status = CHAPTER_STATUS_META[ch.status];
-            const mediaCount = data.media.filter(
-              (m) => m.chapterSlug === ch.slug && m.isPublished
-            ).length;
 
             const isDarkCard =
               ch.atmosphere === "church" || ch.atmosphere === "reception";
@@ -69,11 +65,6 @@ export function ChaptersIndex() {
                       {status.label}
                     </span>
                   </div>
-                  {ch.isDemoMedia && (
-                    <div className="absolute bottom-3 right-3">
-                      <DemoWatermarkTag label="Visuel temporaire" />
-                    </div>
-                  )}
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between p-7 sm:p-9">
@@ -123,8 +114,8 @@ export function ChaptersIndex() {
                       }`}
                     >
                       {status.hasGalleryAvailable
-                        ? `${mediaCount} souvenir${mediaCount > 1 ? "s" : ""} disponible${mediaCount > 1 ? "s" : ""}`
-                        : "État d'attente éditorial"}
+                        ? "Souvenirs publiés"
+                        : "Rendez-vous le 16 janvier 2027"}
                     </span>
                     <span
                       className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] ${

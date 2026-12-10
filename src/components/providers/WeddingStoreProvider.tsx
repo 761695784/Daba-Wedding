@@ -27,7 +27,7 @@ import type {
   WeddingStoreData,
 } from "@/types/wedding";
 
-const STORAGE_KEY = "dd_mariage_demo_store_v3";
+const STORAGE_KEY = "dd_mariage_demo_store_v4";
 const SOUND_PREF_KEY = "dd_mariage_sound_pref_v1";
 const VISITOR_NAME_KEY = "dd_mariage_visitor_name_v1";
 
@@ -119,7 +119,7 @@ export function WeddingStoreProvider({
     }
   }, []);
 
-  // Hydrate persisted demo changes from storage after initial hydration commit
+  // Hydrate persisted data from localStorage + server API (/api/guestbook) after initial commit
   useEffect(() => {
     let active = true;
     const timer = window.setTimeout(() => {
@@ -138,10 +138,35 @@ export function WeddingStoreProvider({
           }));
         }
       } catch {
-        // Fallback safely to initial demo data
+        // Fallback safely to initial data
       } finally {
         setIsHydrated(true);
       }
+
+      // Sync persisted wishes from the server (/api/guestbook) so nothing is ever lost on refresh
+      fetch("/api/guestbook", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((payload: { entries?: GuestbookEntry[] } | null) => {
+          if (!active || !payload?.entries || payload.entries.length === 0) return;
+          setData((prev) => {
+            const byId = new Map<string, GuestbookEntry>();
+            for (const item of payload.entries ?? []) {
+              byId.set(item.id, item);
+            }
+            for (const item of prev.guestbook) {
+              if (!byId.has(item.id)) byId.set(item.id, item);
+            }
+            const merged = Array.from(byId.values()).sort(
+              (a, b) =>
+                new Date(b.createdAtISO).getTime() -
+                new Date(a.createdAtISO).getTime()
+            );
+            return { ...prev, guestbook: merged };
+          });
+        })
+        .catch(() => {
+          // Offline or static fallback: localStorage remains active
+        });
     }, 0);
     return () => {
       active = false;
@@ -440,7 +465,7 @@ export function WeddingStoreProvider({
       const created: GuestbookEntry = {
         ...entry,
         id: makeId("gb"),
-        moderationStatus: "pending", // Strict moderation before public display
+        moderationStatus: "pending",
         featured: false,
         createdAtISO: new Date().toISOString(),
         isDemoRecord: false,
@@ -449,6 +474,31 @@ export function WeddingStoreProvider({
         ...prev,
         guestbook: [created, ...prev.guestbook],
       }));
+
+      // Persist immediately on the server so refreshes & other sessions retain every wish
+      fetch("/api/guestbook", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: created.id,
+          authorName: created.authorName,
+          message: created.message,
+          createdAtISO: created.createdAtISO,
+        }),
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((payload: { entry?: GuestbookEntry } | null) => {
+          if (!payload?.entry || payload.entry.id === created.id) return;
+          setData((prev) => ({
+            ...prev,
+            guestbook: prev.guestbook.map((g) =>
+              g.id === created.id ? payload.entry! : g
+            ),
+          }));
+        })
+        .catch(() => {
+          // Already persisted in localStorage as fallback
+        });
     },
     []
   );
@@ -476,6 +526,11 @@ export function WeddingStoreProvider({
       ...prev,
       guestbook: prev.guestbook.filter((g) => g.id !== id),
     }));
+    fetch(`/api/guestbook?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    }).catch(() => {
+      // ignore network error
+    });
   }, []);
 
   const addMediaContribution = useCallback(

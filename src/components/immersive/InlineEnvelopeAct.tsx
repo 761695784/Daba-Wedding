@@ -3,10 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { CalendarPlus, Images, RotateCcw } from "lucide-react";
+import {
+  ArrowRight,
+  ExternalLink,
+  Images,
+  MapPin,
+  RotateCcw,
+} from "lucide-react";
 import { Monogram, WaxSealEmblem } from "@/components/brand/Monogram";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
-import { generateICSFile } from "@/lib/data/repository";
+import { WEDDING_VENUE_MAPS } from "@/lib/data/demo-data";
 
 export function InlineEnvelopeAct() {
   const { visitorName, playSealChimeIfAllowed } = useWeddingStore();
@@ -19,26 +25,6 @@ export function InlineEnvelopeAct() {
     playSealChimeIfAllowed();
     setStage("opening");
     window.setTimeout(() => setStage("open"), 780);
-  };
-
-  const downloadICS = () => {
-    const ics = generateICSFile({
-      title: "Mariage de Daba Diarra & Daniel Dione",
-      description:
-        "Samedi 16 janvier 2027 à 16h à l'Église Universelle Parcelles, suivi de la réception à la salle Notre Dame du Liban, Dakar.",
-      location: "Église Universelle Parcelles & Notre Dame du Liban, Dakar",
-      startUTC: "20270116T160000Z",
-      endUTC: "20270116T233000Z",
-    });
-    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "mariage-daba-et-daniel-2027.ics";
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
   };
 
   return (
@@ -88,7 +74,8 @@ export function InlineEnvelopeAct() {
                   className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[62%] rounded-b-2xl border-t border-champagne-clair/25"
                   style={{
                     clipPath: "polygon(0 100%, 50% 12%, 100% 100%)",
-                    background: "linear-gradient(180deg, #6B1524 0%, #420A13 100%)",
+                    background:
+                      "linear-gradient(180deg, #6B1524 0%, #420A13 100%)",
                   }}
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-5 z-30 px-6 text-center">
@@ -106,7 +93,8 @@ export function InlineEnvelopeAct() {
                     className="h-full w-full border-b border-champagne-clair/35"
                     style={{
                       clipPath: "polygon(0 0, 100% 0, 50% 100%)",
-                      background: "linear-gradient(180deg, #751828 0%, #4E0E1A 100%)",
+                      background:
+                        "linear-gradient(180deg, #751828 0%, #4E0E1A 100%)",
                     }}
                   />
                 </motion.div>
@@ -142,13 +130,15 @@ export function InlineEnvelopeAct() {
             initial={{ opacity: 0, y: 26, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-            className="relative overflow-hidden rounded-[2rem] border border-champagne/55 bg-ivoire px-7 py-10 text-center text-encre shadow-[0_32px_90px_rgba(0,0,0,0.5)] sm:px-12 sm:py-14"
+            className="on-light relative overflow-hidden rounded-[2rem] border border-champagne/55 bg-ivoire px-7 py-10 text-center text-encre shadow-[0_32px_90px_rgba(0,0,0,0.5)] sm:px-12 sm:py-14"
           >
             <div className="pointer-events-none absolute inset-4 rounded-[1.5rem] border border-champagne/40" />
             <div className="relative z-10 flex flex-col items-center">
               <Monogram tone="bordeaux" size={72} />
               <p className="script mt-4 text-4xl text-bordeaux">
-                {visitorName.trim() ? `Cher(e) ${visitorName.trim()},` : "Vous êtes invités"}
+                {visitorName.trim()
+                  ? `Cher(e) ${visitorName.trim()},`
+                  : "Vous êtes invités"}
               </p>
               <h3 className="t-2 mt-3 text-encre">
                 Daba Diarra <em className="italic text-bordeaux">&amp;</em>{" "}
@@ -158,25 +148,41 @@ export function InlineEnvelopeAct() {
               <p className="font-display text-2xl text-encre">
                 Samedi 16 janvier 2027 · 16h00
               </p>
-              <p className="mt-1 text-xs uppercase tracking-[0.2em] text-brun">
-                Église Universelle Parcelles · Salle Notre Dame du Liban
-              </p>
+
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs uppercase tracking-[0.15em]">
+                <a
+                  href={WEDDING_VENUE_MAPS.eglise}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-bordeaux underline decoration-bordeaux/35 underline-offset-4 hover:text-encre"
+                >
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>Église Universelle Parcelles</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <span aria-hidden="true" className="text-taupe">
+                  ·
+                </span>
+                <a
+                  href={WEDDING_VENUE_MAPS.reception}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-bordeaux underline decoration-bordeaux/35 underline-offset-4 hover:text-encre"
+                >
+                  <MapPin className="h-3.5 w-3.5" />
+                  <span>Salle Notre Dame du Liban</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              </div>
 
               <div className="mt-8 flex flex-wrap justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={downloadICS}
-                  className="btn btn-primary text-sm"
-                >
-                  <CalendarPlus className="h-4 w-4" />
-                  <span>Ajouter au calendrier</span>
-                </button>
-                <Link href="/galeries" className="btn btn-ghost text-sm">
+                <Link href="/galeries" className="btn btn-primary text-sm">
                   <Images className="h-4 w-4" />
-                  <span>Voir la galerie</span>
+                  <span>Découvrir la galerie</span>
                 </Link>
-                <Link href="/invitation/famille-diarra" className="btn btn-ghost text-sm">
-                  Lien personnalisé →
+                <Link href="/invitation" className="btn btn-ghost text-sm">
+                  <span>Carte complète</span>
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
 

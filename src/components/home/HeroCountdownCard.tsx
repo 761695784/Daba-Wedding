@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MapPin } from "lucide-react";
+import { ExternalLink, MapPin } from "lucide-react";
 import { Monogram } from "@/components/brand/Monogram";
 import { useWeddingStore } from "@/components/providers/WeddingStoreProvider";
+import { WEDDING_VENUE_MAPS } from "@/lib/data/demo-data";
 
 interface TimeParts {
   days: number;
@@ -111,10 +112,31 @@ export function HeroCountdownCard() {
         <p className="font-display text-lg text-blanc sm:text-xl">
           Samedi 16 Janvier 2027 · 16h00
         </p>
-        <p className="mt-1 inline-flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-champagne-clair/85">
-          <MapPin className="h-3.5 w-3.5 shrink-0" />
-          <span>Église Universelle Parcelles · Notre Dame du Liban</span>
-        </p>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] uppercase tracking-[0.14em] text-champagne-clair/90">
+          <a
+            href={WEDDING_VENUE_MAPS.eglise}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 underline decoration-champagne-clair/40 underline-offset-4 transition hover:text-blanc"
+          >
+            <MapPin className="h-3 w-3 shrink-0" />
+            <span>Église Universelle Parcelles</span>
+            <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-80" />
+          </a>
+          <span aria-hidden="true" className="opacity-45">
+            ·
+          </span>
+          <a
+            href={WEDDING_VENUE_MAPS.reception}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 underline decoration-champagne-clair/40 underline-offset-4 transition hover:text-blanc"
+          >
+            <MapPin className="h-3 w-3 shrink-0" />
+            <span>Notre Dame du Liban</span>
+            <ExternalLink className="h-2.5 w-2.5 shrink-0 opacity-80" />
+          </a>
+        </div>
       </div>
     </div>
   );

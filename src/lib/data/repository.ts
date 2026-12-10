@@ -15,9 +15,9 @@ export const SITE_MODE_META: Record<
 > = {
   before: {
     label: "Mode 01 — Avant le mariage",
-    shortLabel: "Avant le mariage",
+    shortLabel: "Samedi 16 Janvier 2027 · Dakar",
     description:
-      "Met en avant l'invitation, le compte à rebours, l'histoire du couple, le programme et les confirmations RSVP.",
+      "Met en avant l'invitation, le compte à rebours, l'histoire du couple, les chapitres et les galeries.",
     heroOverline: "INVITATION & CHRONIQUE D'UNE UNION",
     primaryCtaLabel: "Ouvrir l'invitation",
     primaryCtaHref: "/invitation",
@@ -26,12 +26,12 @@ export const SITE_MODE_META: Record<
   },
   during: {
     label: "Mode 02 — Le mariage",
-    shortLabel: "Le mariage en cours",
+    shortLabel: "Célébration · Dakar",
     description:
-      "Met en avant les cérémonies du jour, les informations pratiques, les premiers clichés et l'envoi de souvenirs par les invités.",
+      "Met en avant les cérémonies du jour, le programme et les premiers souvenirs.",
     heroOverline: "CÉLÉBRATION EN COURS · DAKAR",
-    primaryCtaLabel: "Partager mes photos",
-    primaryCtaHref: "/souvenirs-invites",
+    primaryCtaLabel: "Explorer les galeries",
+    primaryCtaHref: "/galeries",
     secondaryCtaLabel: "Voir le programme du jour",
     secondaryCtaHref: "/programme",
   },
@@ -39,12 +39,12 @@ export const SITE_MODE_META: Record<
     label: "Mode 03 — Après le mariage",
     shortLabel: "Album & Mémoire",
     description:
-      "Transforme le site en patrimoine numérique : albums complets, films, livre d'or et remerciements des mariés.",
+      "Transforme le site en patrimoine numérique : albums complets, films et livre d'or.",
     heroOverline: "PATRIMOINE & MÉMOIRE D'UNE ALLIANCE",
     primaryCtaLabel: "Explorer les albums",
     primaryCtaHref: "/galeries",
-    secondaryCtaLabel: "Lire les remerciements",
-    secondaryCtaHref: "/remerciements",
+    secondaryCtaLabel: "Ouvrir le livre d'or",
+    secondaryCtaHref: "/livre-dor",
   },
 };
 
@@ -59,7 +59,7 @@ export const CHAPTER_STATUS_META: Record<
   }
 > = {
   draft: {
-    label: "Brouillon (atelier)",
+    label: "Brouillon",
     shortLabel: "Brouillon",
     badgeTone: "muted",
     hasGalleryAvailable: false,

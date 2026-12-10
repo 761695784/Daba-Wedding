@@ -15,7 +15,7 @@ import { SiteChrome } from "@/components/layout/SiteChrome";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://daba-et-daniel.majeliconnect.com"),
+  metadataBase: new URL("https://mariagedaba.com"),
   title: {
     default: "Daba Diarra & Daniel Dione — 16 Janvier 2027 · Dakar",
     template: "%s · Daba & Daniel",
