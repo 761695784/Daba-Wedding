@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { getStore } from "@netlify/blobs";
 import type { GuestbookEntry } from "@/types/wedding";
 
 const DATA_FILE =
   process.env.GUESTBOOK_DATA_PATH?.trim() ||
   path.join(process.cwd(), "data", "guestbook-wishes.json");
 const DATA_DIR = path.dirname(DATA_FILE);
+
+const NETLIFY_STORE_NAME = "mariage-daba-daniel-wishes";
 
 function getSupabaseConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -15,6 +18,20 @@ function getSupabaseConfig() {
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return null;
   return { url: url.replace(/\/+$/, ""), key };
+}
+
+function getNetlifyBlobStore() {
+  // Automatically enabled on Netlify (mariage-daba.netlify.app) with zero manual setup
+  const isNetlify =
+    Boolean(process.env.NETLIFY) ||
+    Boolean(process.env.NETLIFY_BLOBS_CONTEXT) ||
+    Boolean(process.env.SITE_ID);
+  if (!isNetlify) return null;
+  try {
+    return getStore(NETLIFY_STORE_NAME);
+  } catch {
+    return null;
+  }
 }
 
 async function readLocalWishes(): Promise<GuestbookEntry[]> {
@@ -37,8 +54,8 @@ async function writeLocalWishes(entries: GuestbookEntry[]): Promise<void> {
 }
 
 export async function GET() {
+  // 1. Supabase (if configured)
   const sb = getSupabaseConfig();
-
   if (sb) {
     try {
       const res = await fetch(
@@ -79,10 +96,40 @@ export async function GET() {
         return NextResponse.json({ entries, storage: "supabase" });
       }
     } catch {
-      // Fallback to local JSON store if Supabase request fails
+      // Fall through cleanly
     }
   }
 
+  // 2. Netlify Blobs (zero-config persistent storage on mariage-daba.netlify.app)
+  const blobStore = getNetlifyBlobStore();
+  if (blobStore) {
+    try {
+      const { blobs } = await blobStore.list({ prefix: "wish:" });
+      const loaded = await Promise.all(
+        blobs.map(async (b) => {
+          try {
+            return (await blobStore.get(b.key, {
+              type: "json",
+            })) as GuestbookEntry | null;
+          } catch {
+            return null;
+          }
+        })
+      );
+      const entries = loaded
+        .filter((e): e is GuestbookEntry => Boolean(e && e.id && e.message))
+        .sort(
+          (a, b) =>
+            new Date(b.createdAtISO).getTime() -
+            new Date(a.createdAtISO).getTime()
+        );
+      return NextResponse.json({ entries, storage: "netlify-blobs" });
+    } catch {
+      // Fall through cleanly
+    }
+  }
+
+  // 3. Local JSON file (dev / VPS)
   const entries = await readLocalWishes();
   return NextResponse.json({ entries, storage: "file" });
 }
@@ -129,6 +176,7 @@ export async function POST(request: Request) {
     isDemoRecord: false,
   };
 
+  // 1. Supabase (if configured)
   const sb = getSupabaseConfig();
   if (sb) {
     try {
@@ -158,20 +206,37 @@ export async function POST(request: Request) {
         const first = createdRows?.[0];
         if (first?.id) entry.id = String(first.id);
         if (first?.created_at) entry.createdAtISO = first.created_at;
-        return NextResponse.json({ entry, storage: "supabase" }, { status: 201 });
+        return NextResponse.json(
+          { entry, storage: "supabase" },
+          { status: 201 }
+        );
       }
     } catch {
-      // Fallback cleanly to local file
+      // Fall through cleanly
     }
   }
 
+  // 2. Netlify Blobs (individual key per wish prevents concurrent overwrite)
+  const blobStore = getNetlifyBlobStore();
+  if (blobStore) {
+    try {
+      await blobStore.setJSON(`wish:${entry.id}`, entry);
+      return NextResponse.json(
+        { entry, storage: "netlify-blobs" },
+        { status: 201 }
+      );
+    } catch {
+      // Fall through cleanly
+    }
+  }
+
+  // 3. Local JSON file
   try {
     const existing = await readLocalWishes();
     const next = [entry, ...existing.filter((item) => item.id !== entry.id)];
     await writeLocalWishes(next);
     return NextResponse.json({ entry, storage: "file" }, { status: 201 });
   } catch {
-    // On read-only serverless environments without Supabase configured, still return 201 so localStorage holds it
     return NextResponse.json({ entry, storage: "memory" }, { status: 201 });
   }
 }
@@ -181,7 +246,10 @@ export async function DELETE(request: Request) {
   const id = searchParams.get("id")?.trim();
 
   if (!id) {
-    return NextResponse.json({ error: "Identifiant manquant." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Identifiant manquant." },
+      { status: 400 }
+    );
   }
 
   const sb = getSupabaseConfig();
@@ -201,7 +269,17 @@ export async function DELETE(request: Request) {
         return NextResponse.json({ ok: true, storage: "supabase" });
       }
     } catch {
-      // fallback
+      // Fall through cleanly
+    }
+  }
+
+  const blobStore = getNetlifyBlobStore();
+  if (blobStore) {
+    try {
+      await blobStore.delete(`wish:${id}`);
+      return NextResponse.json({ ok: true, storage: "netlify-blobs" });
+    } catch {
+      // Fall through cleanly
     }
   }
 
