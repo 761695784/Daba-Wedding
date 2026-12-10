@@ -98,7 +98,16 @@ export function SiteFooter() {
 
           {settings.showStudioSignature && (
             <p className="shrink-0 font-display text-sm italic text-blanc/80">
-              {settings.studioSignatureText}{" "}
+              Une histoire d&apos;amour, sublimée by{" "}
+              <a
+                href="https://moriahgift.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="not-italic font-sans text-xs uppercase tracking-[0.18em] text-champagne-clair underline decoration-champagne/40 underline-offset-4 transition hover:text-blanc"
+              >
+                Moriah Gift
+              </a>{" "}
+              &amp;{" "}
               <a
                 href={settings.studioUrl}
                 target="_blank"
