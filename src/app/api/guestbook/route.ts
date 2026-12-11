@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { del, get, list, put } from "@vercel/blob";
 import { getStore } from "@netlify/blobs";
 import type { GuestbookEntry } from "@/types/wedding";
 
@@ -9,6 +10,7 @@ const DATA_FILE =
   path.join(process.cwd(), "data", "guestbook-wishes.json");
 const DATA_DIR = path.dirname(DATA_FILE);
 
+const VERCEL_BLOB_PREFIX = "guestbook-wishes/";
 const NETLIFY_STORE_NAME = "mariage-daba-daniel-wishes";
 
 function getSupabaseConfig() {
@@ -20,8 +22,14 @@ function getSupabaseConfig() {
   return { url: url.replace(/\/+$/, ""), key };
 }
 
+function hasVercelBlob(): boolean {
+  return Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN?.trim() ||
+      process.env.BLOB_STORE_ID?.trim()
+  );
+}
+
 function getNetlifyBlobStore() {
-  // Automatically enabled on Netlify (mariage-daba.netlify.app) with zero manual setup
   const isNetlify =
     Boolean(process.env.NETLIFY) ||
     Boolean(process.env.NETLIFY_BLOBS_CONTEXT) ||
@@ -31,6 +39,99 @@ function getNetlifyBlobStore() {
     return getStore(NETLIFY_STORE_NAME);
   } catch {
     return null;
+  }
+}
+
+async function putVercelWish(entry: GuestbookEntry): Promise<void> {
+  const pathname = `${VERCEL_BLOB_PREFIX}${entry.id}.json`;
+  const payload = JSON.stringify(entry);
+  try {
+    await put(pathname, payload, {
+      access: "public",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "application/json",
+    });
+  } catch {
+    // Automatically support Private Vercel Blob stores too
+    await put(pathname, payload, {
+      access: "private",
+      addRandomSuffix: false,
+      allowOverwrite: true,
+      contentType: "application/json",
+    });
+  }
+}
+
+async function readVercelWish(
+  pathname: string,
+  url: string
+): Promise<GuestbookEntry | null> {
+  // Try authenticated SDK get (works seamlessly for Private & Public stores, bypasses CDN cache)
+  for (const access of ["public", "private"] as const) {
+    try {
+      const result = await get(pathname, { access, useCache: false });
+      if (result && result.statusCode === 200 && result.stream) {
+        const parsed = (await new Response(result.stream).json()) as GuestbookEntry;
+        if (parsed && parsed.id && parsed.message) return parsed;
+      }
+    } catch {
+      // Try next access mode
+    }
+  }
+
+  // Fallback direct fetch for public blob URLs
+  try {
+    const res = await fetch(url, { cache: "no-store" });
+    if (res.ok) {
+      const parsed = (await res.json()) as GuestbookEntry;
+      if (parsed && parsed.id && parsed.message) return parsed;
+    }
+  } catch {
+    // ignore
+  }
+  return null;
+}
+
+async function listVercelWishes(): Promise<GuestbookEntry[]> {
+  const allBlobs: Array<{ pathname: string; url: string }> = [];
+  let cursor: string | undefined = undefined;
+
+  do {
+    const page: Awaited<ReturnType<typeof list>> = await list({
+      prefix: VERCEL_BLOB_PREFIX,
+      limit: 200,
+      cursor,
+    });
+    for (const b of page.blobs) {
+      allBlobs.push({ pathname: b.pathname, url: b.url });
+    }
+    cursor = page.hasMore ? page.cursor : undefined;
+  } while (cursor);
+
+  const loaded = await Promise.all(
+    allBlobs.map((b) => readVercelWish(b.pathname, b.url))
+  );
+
+  return loaded
+    .filter((e): e is GuestbookEntry => Boolean(e))
+    .sort(
+      (a, b) =>
+        new Date(b.createdAtISO).getTime() - new Date(a.createdAtISO).getTime()
+    );
+}
+
+async function deleteVercelWish(id: string): Promise<void> {
+  const exactPath = `${VERCEL_BLOB_PREFIX}${id}.json`;
+  try {
+    await del(exactPath);
+    return;
+  } catch {
+    // Look up by prefix if URL is needed
+  }
+  const page = await list({ prefix: `${VERCEL_BLOB_PREFIX}${id}` });
+  if (page.blobs.length > 0) {
+    await del(page.blobs.map((b) => b.url));
   }
 }
 
@@ -54,7 +155,17 @@ async function writeLocalWishes(entries: GuestbookEntry[]): Promise<void> {
 }
 
 export async function GET() {
-  // 1. Supabase (if configured)
+  // 1. Vercel Blob (automatic on mariage-daba.vercel.app once Blob Store is connected)
+  if (hasVercelBlob()) {
+    try {
+      const entries = await listVercelWishes();
+      return NextResponse.json({ entries, storage: "vercel-blob" });
+    } catch {
+      // Fall through cleanly
+    }
+  }
+
+  // 2. Supabase (if configured)
   const sb = getSupabaseConfig();
   if (sb) {
     try {
@@ -100,7 +211,7 @@ export async function GET() {
     }
   }
 
-  // 2. Netlify Blobs (zero-config persistent storage on mariage-daba.netlify.app)
+  // 3. Netlify Blobs (if deployed on Netlify)
   const blobStore = getNetlifyBlobStore();
   if (blobStore) {
     try {
@@ -129,7 +240,7 @@ export async function GET() {
     }
   }
 
-  // 3. Local JSON file (dev / VPS)
+  // 4. Local JSON file (dev / VPS)
   const entries = await readLocalWishes();
   return NextResponse.json({ entries, storage: "file" });
 }
@@ -161,7 +272,7 @@ export async function POST(request: Request) {
   const entry: GuestbookEntry = {
     id:
       typeof body.id === "string" && body.id.trim()
-        ? body.id.trim()
+        ? body.id.trim().replace(/[^a-zA-Z0-9_-]/g, "")
         : `gb-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
     authorName,
     relationLabel: "",
@@ -176,7 +287,20 @@ export async function POST(request: Request) {
     isDemoRecord: false,
   };
 
-  // 1. Supabase (if configured)
+  // 1. Vercel Blob (individual JSON object per wish — zero overwrite race condition)
+  if (hasVercelBlob()) {
+    try {
+      await putVercelWish(entry);
+      return NextResponse.json(
+        { entry, storage: "vercel-blob" },
+        { status: 201 }
+      );
+    } catch {
+      // Fall through cleanly
+    }
+  }
+
+  // 2. Supabase (if configured)
   const sb = getSupabaseConfig();
   if (sb) {
     try {
@@ -216,7 +340,7 @@ export async function POST(request: Request) {
     }
   }
 
-  // 2. Netlify Blobs (individual key per wish prevents concurrent overwrite)
+  // 3. Netlify Blobs
   const blobStore = getNetlifyBlobStore();
   if (blobStore) {
     try {
@@ -230,7 +354,7 @@ export async function POST(request: Request) {
     }
   }
 
-  // 3. Local JSON file
+  // 4. Local JSON file
   try {
     const existing = await readLocalWishes();
     const next = [entry, ...existing.filter((item) => item.id !== entry.id)];
@@ -243,13 +367,22 @@ export async function POST(request: Request) {
 
 export async function DELETE(request: Request) {
   const { searchParams } = new URL(request.url);
-  const id = searchParams.get("id")?.trim();
+  const id = searchParams.get("id")?.trim().replace(/[^a-zA-Z0-9_-]/g, "");
 
   if (!id) {
     return NextResponse.json(
       { error: "Identifiant manquant." },
       { status: 400 }
     );
+  }
+
+  if (hasVercelBlob()) {
+    try {
+      await deleteVercelWish(id);
+      return NextResponse.json({ ok: true, storage: "vercel-blob" });
+    } catch {
+      // Fall through cleanly
+    }
   }
 
   const sb = getSupabaseConfig();
