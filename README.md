@@ -20,10 +20,7 @@ Ouvrez ensuite [http://localhost:3000](http://localhost:3000) dans votre navigat
 - `/galeries` — Galeries photographiques éditoriales & diaporama plein écran
 - `/films` — Salle de projection des films du mariage
 - `/programme` — Programme, compte à rebours `Africa/Dakar` & export `.ics`
-- `/rsvp` — Confirmation de présence (générique ou par lien d'invitation)
-- `/livre-dor` — Livre d'or avec modération
-- `/souvenirs-invites` — Dépôt participatif de photos/vidéos + QR Code de table
-- `/remerciements` & `/lettres-avenir` — Épilogue & coffret temporel
-- `/admin` — Atelier d'administration complet (modes temporels, chapitres, médias, invitations, RSVP, modération, kit SVG)
+- `/livre-dor` — Livre d'or
+- `/souhaits-daba-daniel` — Archive privée des vœux (lien discret dans le pied de page)
 
 Consultez [`DESIGN_AND_ARCHITECTURE.md`](./DESIGN_AND_ARCHITECTURE.md) pour la direction artistique, le kit monogramme, la procédure de remplacement des photographies et l'intégration Supabase.

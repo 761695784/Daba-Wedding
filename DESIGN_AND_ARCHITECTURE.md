@@ -18,7 +18,7 @@ Inspirée de l'esthétique couture et émotionnelle d'une maison d'attentions su
 ### Le Monogramme exclusif `D·D × D·D`
 Daba Diarra et Daniel Dione partagent la même double initiale **D.D.** Le monogramme entrelace deux arches architecturales `D` en miroir, doublées chacune d'un écho intérieur (les quatre initiales), inscrites dans un losange inspiré de la trame géométrique du *pagne tissé*, avec en son cœur une étoile céleste évoquant à la fois le destin sérère et la bénédiction chrétienne.
 
-Toutes les déclinaisons vectorielles SVG sont disponibles dans `public/brand/` (et téléchargeables depuis `/admin` → *Identité & Modes*) :
+Toutes les déclinaisons vectorielles SVG sont disponibles dans `public/brand/` :
 - `public/brand/monogram-primary.svg` (laiton)
 - `public/brand/monogram-dark.svg` (indigo sombre)
 - `public/brand/monogram-light.svg` (albâtre clair)
@@ -56,19 +56,18 @@ Les polices sont **100 % auto-hébergées** dans le bundle Next.js (aucune dépe
 - `src/lib/supabase/schema.sql` & `src/lib/supabase/client-blueprint.ts` : schéma PostgreSQL + politiques Row Level Security (RLS) prêt pour la mise en production.
 - `src/lib/audio/soundscape.ts` : sound design optionnel via Web Audio API (jamais lancé automatiquement).
 - `src/components/providers/WeddingStoreProvider.tsx` : couche de données réactive (mode démo `localStorage`, interchangeable avec Supabase).
-- `src/app/` : routes complètes (`/`, `/invitation`, `/invitation/[token]`, `/histoire`, `/chapitres`, `/chapitres/[slug]`, `/galeries`, `/films`, `/programme`, `/rsvp`, `/livre-dor`, `/souvenirs-invites`, `/remerciements`, `/lettres-avenir`, `/admin`, `/opengraph-image`, `/icon.svg`, `/robots.txt`).
+- `src/app/` : routes complètes (`/`, `/invitation`, `/invitation/[token]`, `/histoire`, `/chapitres`, `/chapitres/[slug]`, `/galeries`, `/films`, `/programme`, `/livre-dor`, `/souhaits-daba-daniel`, `/api/guestbook`, `/opengraph-image`, `/icon.svg`, `/robots.txt`).
 
 ---
 
 ## 3. Procédure de remplacement des photographies & contenus authentiques
 
 ### Remplacer les photographies temporaires (La Dot, La Mairie, etc.)
-1. **Option rapide sans toucher au code (test local)** : ouvrez `/admin` → *Photos & Albums*, sélectionnez le chapitre cible (`la-dot` ou `mariage-civil`) et importez plusieurs photographies simultanément.
-2. **Option fichiers du projet** : déposez vos photographies officielles optimisées dans `public/images/officiel/` (ex. `dot-01.jpg`, `mairie-01.jpg`) puis mettez à jour les chemins dans `src/lib/data/demo-data.ts` (en passant `isDemoMedia: false`). Aucun composant n'a besoin d'être modifié.
-3. **Option production** : téléversez les albums dans les buckets Supabase Storage (`public-wedding-media` et `private-family-media`).
+1. **Option fichiers du projet** : déposez vos photographies officielles optimisées dans `public/images/officiel/` (ex. `dot-01.jpg`, `mairie-01.jpg`) puis mettez à jour les chemins dans `src/lib/data/demo-data.ts` (en passant `isDemoMedia: false`). Aucun composant n'a besoin d'être modifié.
+2. **Option production** : téléversez les albums dans les buckets Supabase Storage (`public-wedding-media` et `private-family-media`).
 
 ### Intégrer la véritable histoire d'amour & les regards croisés
-- Modifiez directement les étapes narratives et les 11 réponses de Daba et Daniel dans `/admin` → *Histoire & Regards* (ou dans `src/lib/data/demo-data.ts`).
+- Modifiez directement les étapes narratives et les 11 réponses de Daba et Daniel dans `src/lib/data/demo-data.ts`.
 - Les emplacements audio de chaque réponse sont prêts à recevoir les fichiers vocaux MP3/M4A du couple (`audioUrl`).
 
 ---
@@ -78,20 +77,16 @@ Les polices sont **100 % auto-hébergées** dans le bundle Next.js (aucune dépe
 ### Opérationnelles dès maintenant
 - Séquence d'ouverture animée du monogramme (passable en un clic, mémorisée par session).
 - Navigation éditoriale + *Sommaire* plein écran avec aperçu photographique.
-- Enveloppe numérique 3D interactive avec sceau de cire, liens génériques & personnalisés (`/invitation/famille-diarra`, `/invitation/famille-dione`, `/invitation/ami-dakar`, plus tout lien créé dans `/admin`).
+- Enveloppe numérique 3D interactive avec sceau de cire, liens génériques & personnalisés (`/invitation/famille-diarra`, `/invitation/famille-dione`, `/invitation/ami-dakar`).
 - Compte à rebours réel sur le fuseau `Africa/Dakar` + téléchargement calendrier `.ics`.
 - Trois modes temporels (`Avant`, `Le mariage`, `Après`) modifiant en direct les priorités du site.
 - Huit états de chapitres avec états d'attente artistiques (zéro page vide).
 - Galeries éditoriales avec filtres, Lightbox plein écran, navigation clavier/tactile et diaporama.
 - Salle de projection cinéma (sans préchargement vidéo lourd).
-- QR Codes réels téléchargeables pour les tables de réception et les invitations individuelles.
-- Export CSV des confirmations RSVP.
-- Modération complète du Livre d'Or et des contributions photo des invités (validation → publication immédiate en galerie).
+- Livre d'or enregistré côté serveur (`/api/guestbook` : Vercel Blob en production, Netlify Blobs ou Supabase en option) et archive privée des vœux sur `/souhaits-daba-daniel`.
 
 ### Simulées en local (à connecter à Supabase pour la production)
-- **Persistance & stockage** : les ajouts (RSVP, Livre d'Or, photos importées, nouveaux chapitres, nouvelles invitations) sont sauvegardés dans le `localStorage` du navigateur.
-- **Authentification administrateur** : `/admin` est librement explorable en démonstration ; en production, connecter **Supabase Auth** (rôle `couple_admin`) et protéger les routes via Server Actions / middleware serveur.
-- **Lettres pour l'avenir** : le déverrouillage temporel réel est écrit dans `src/lib/supabase/schema.sql` (`auth.jwt() ->> 'role' = 'couple_admin' and now() >= unlock_at`), jamais basé sur un verrou frontend.
+- **Persistance & stockage** : les données de démonstration modifiées côté navigateur sont sauvegardées dans le `localStorage` du navigateur.
 - **Médias privés** : utiliser les URL signées temporaires de Supabase Storage pour les albums `family_private` et `couple_only`.
 
 ### Services externes à connecter pour la mise en ligne
